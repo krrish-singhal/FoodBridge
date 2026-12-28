@@ -116,15 +116,116 @@ export default function LandingPage() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-white py-12 border-t">
-        <div className="container mx-auto px-4 md:px-6 flex flex-col md:flex-row items-center justify-between">
-          <div className="flex items-center gap-2 mb-4 md:mb-0">
-            <Heart className="h-5 w-5 text-green-600 fill-current" />
-            <span className="font-semibold text-gray-900">FoodBridge</span>
-          </div>
-          <p className="text-sm text-gray-500">© 2026 FoodBridge. All rights reserved.</p>
+      
+{/* Footer */}
+<footer className="bg-gray-950 text-gray-300">
+  <div className="container mx-auto px-4 md:px-6 py-16">
+    <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
+
+      {/* Brand */}
+      <div className="lg:col-span-1">
+        <div className="flex items-center gap-2 mb-5">
+          <Heart className="h-7 w-7 text-green-500 fill-current" />
+          <span className="text-2xl font-bold text-white">
+            FoodBridge
+          </span>
         </div>
-      </footer>
+
+        <p className="text-sm leading-7 text-gray-400 max-w-xs">
+          Connecting surplus food with those who need it.
+          Together, we can reduce food waste, fight hunger,
+          and build a sustainable future.
+        </p>
+
+        <div className="mt-6 inline-flex items-center gap-2 text-sm text-green-400">
+          <Heart className="h-4 w-4 fill-current" />
+          Making every meal count.
+        </div>
+      </div>
+
+      {/* Quick Links */}
+      <div>
+        <h3 className="text-white font-semibold text-lg mb-6">
+          Quick Links
+        </h3>
+        <ul className="space-y-4 text-sm">
+          <li>
+            <Link href="/" className="hover:text-green-400 transition-colors">
+              Home
+            </Link>
+          </li>
+          <li>
+            <Link href="#features" className="hover:text-green-400 transition-colors">
+              Features
+            </Link>
+          </li>
+          <li>
+            <Link href="/impact" className="hover:text-green-400 transition-colors">
+              Our Impact
+            </Link>
+          </li>
+          <li>
+            <Link href="/login" className="hover:text-green-400 transition-colors">
+              Sign In
+            </Link>
+          </li>
+        </ul>
+      </div>
+
+      {/* Get Involved */}
+      <div>
+        <h3 className="text-white font-semibold text-lg mb-6">
+          Get Involved
+        </h3>
+        <ul className="space-y-4 text-sm">
+          <li>
+            <Link href="/register?role=PROVIDER" className="hover:text-green-400 transition-colors">
+              Become a Food Provider
+            </Link>
+          </li>
+          <li>
+            <Link href="/apply-ngo" className="hover:text-green-400 transition-colors">
+              Join as an NGO
+            </Link>
+          </li>
+          <li>
+            <Link href="/register" className="hover:text-green-400 transition-colors">
+              Create an Account
+            </Link>
+          </li>
+        </ul>
+      </div>
+
+      {/* Our Mission */}
+      <div>
+        <h3 className="text-white font-semibold text-lg mb-6">
+          Our Mission
+        </h3>
+        <p className="text-sm text-gray-400 leading-7">
+          We believe that good food should never go to waste
+          while people go hungry. FoodBridge makes food
+          redistribution smarter, faster, and more accessible.
+        </p>
+        <div className="mt-5 text-green-400 text-sm font-medium">
+          Zero Waste. Zero Hunger.
+        </div>
+      </div>
+
+    </div>
+
+    {/* Bottom Bar */}
+    <div className="mt-14 border-t border-gray-800 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p className="text-sm text-gray-500 text-center">
+        © {new Date().getFullYear()} FoodBridge. All rights reserved.
+      </p>
+
+      <p className="text-sm text-gray-500">
+        Built with <Heart className="inline h-4 w-4 text-green-500 fill-current" /> for a better tomorrow.
+      </p>
+    </div>
+  </div>
+</footer>
+
     </div>
   )
 }
