@@ -50,12 +50,12 @@ export function VerifyOtpForm({ pickupId }: { pickupId: string }) {
         required
         pattern="\d{6}"
         maxLength={6}
-        className="block w-40 rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm p-2 border"
+        className="block w-40 rounded-md border-control shadow-none focus:border-primary focus:ring-primary sm:text-sm p-2 border"
       />
       <button
         type="submit"
         disabled={loading}
-        className="inline-flex justify-center items-center rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-sm hover:bg-primary/90 disabled:opacity-50"
+        className="inline-flex justify-center items-center rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-none hover:bg-primary/90 disabled:opacity-50"
       >
         {loading ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
         Verify & Handover
@@ -64,7 +64,7 @@ export function VerifyOtpForm({ pickupId }: { pickupId: string }) {
         type="button"
         disabled={loading}
         onClick={handleMarkFailed}
-        className="inline-flex justify-center items-center rounded-md bg-red-100 px-3 py-2 text-sm font-semibold text-red-700 hover:bg-red-200 disabled:opacity-50 ml-2"
+        className="inline-flex justify-center items-center rounded-md bg-danger-surface px-3 py-2 text-sm font-semibold text-danger hover:bg-danger-surface disabled:opacity-50 ml-2"
         title="Mark pickup as failed (NGO didn't show up)"
       >
         <XCircle className="w-4 h-4 mr-1" />

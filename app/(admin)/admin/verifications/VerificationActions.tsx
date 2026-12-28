@@ -41,7 +41,7 @@ export function VerificationActions({
       <button
         onClick={handleVerify}
         disabled={loading !== false}
-        className="inline-flex items-center rounded-md bg-green-50 px-2 py-2 text-sm font-semibold text-green-700 shadow-sm hover:bg-green-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600 disabled:opacity-50"
+        className="inline-flex items-center rounded-md bg-sage px-2 py-2 text-sm font-semibold text-brand shadow-none hover:bg-sage focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600 disabled:opacity-50"
         title="Approve Verification"
       >
         {loading === 'VERIFIED' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />}
@@ -49,7 +49,7 @@ export function VerificationActions({
       <button
         onClick={handleReject}
         disabled={loading !== false}
-        className="inline-flex items-center rounded-md bg-red-50 px-2 py-2 text-sm font-semibold text-red-700 shadow-sm hover:bg-red-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 disabled:opacity-50"
+        className="inline-flex items-center rounded-md bg-danger-surface px-2 py-2 text-sm font-semibold text-danger shadow-none hover:bg-danger-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 disabled:opacity-50"
         title="Reject Verification"
       >
         {loading === 'REJECTED' ? <Loader2 className="h-4 w-4 animate-spin" /> : <X className="h-4 w-4" />}

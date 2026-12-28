@@ -35,29 +35,29 @@ export async function requestPasswordReset(formData: FormData) {
         to: email,
         subject: 'Reset your FoodBridge Password',
         html: `
-          <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 560px; margin: 0 auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 560px; margin: 0 auto; padding: 24px; border: 1px solid #E3E0D8; border-radius: 8px; background: #FFFFFF;">
             <div style="margin-bottom: 20px;">
-              <h2 style="color: #059669; margin: 0; font-size: 24px; font-weight: 800;">FoodBridge</h2>
-              <p style="color: #64748b; font-size: 13px; margin: 4px 0 0 0;">Surplus Food Redistribution Platform</p>
+              <h2 style="color: #183D2D; margin: 0; font-size: 24px; font-weight: 600;">FoodBridge</h2>
+              <p style="color: #5F6762; font-size: 13px; margin: 4px 0 0 0;">Surplus Food Redistribution Platform</p>
             </div>
             
-            <h3 style="color: #0f172a; margin: 0 0 12px 0; font-size: 18px;">Password Reset Request</h3>
-            <p style="color: #334155; font-size: 14px; line-height: 1.6; margin: 0 0 16px 0;">
+            <h3 style="color: #141916; margin: 0 0 12px 0; font-size: 18px;">Password Reset Request</h3>
+            <p style="color: #4E5651; font-size: 14px; line-height: 1.6; margin: 0 0 16px 0;">
               We received a request to reset the password associated with this email address. Click the secure button below to choose a new password:
             </p>
             
             <div style="text-align: center; margin: 24px 0;">
-              <a href="${resetLink}" style="display: inline-block; background: #059669; color: #ffffff; text-decoration: none; font-weight: 600; font-size: 14px; padding: 12px 28px; border-radius: 8px;">
+              <a href="${resetLink}" style="display: inline-block; background: #183D2D; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 14px; padding: 12px 28px; border-radius: 6px;">
                 Reset Password
               </a>
             </div>
             
-            <p style="color: #64748b; font-size: 12px; line-height: 1.5; margin: 16px 0 0 0;">
+            <p style="color: #5F6762; font-size: 12px; line-height: 1.5; margin: 16px 0 0 0;">
               This link is single-use and will expire in 1 hour. If you did not request this reset, you can safely ignore this email.
             </p>
             
-            <hr style="border: none; border-top: 1px solid #f1f5f9; margin: 24px 0 16px 0;" />
-            <p style="color: #94a3b8; font-size: 11px; margin: 0;">
+            <hr style="border: none; border-top: 1px solid #E3E0D8; margin: 24px 0 16px 0;" />
+            <p style="color: #5F6762; font-size: 11px; margin: 0;">
               FoodBridge Security Team • Never share this link with anyone.
             </p>
           </div>

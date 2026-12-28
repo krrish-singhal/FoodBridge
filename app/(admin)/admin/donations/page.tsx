@@ -74,23 +74,23 @@ export default async function AdminDonationsPage(props: {
     <div className="max-w-7xl mx-auto space-y-6">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Platform Donations & Allocations</h1>
-          <p className="text-sm text-gray-500 mt-1">
+          <h1 className="text-2xl font-bold text-ink">Platform Donations & Allocations</h1>
+          <p className="text-sm text-muted-ink mt-1">
             System-wide oversight of surplus food listings, expiry tracking, and allocation lifecycle.
           </p>
         </div>
       </div>
 
       {/* Filter Toolbar */}
-      <div className="bg-white p-4 rounded-xl border border-gray-100 shadow-sm flex flex-col sm:flex-row gap-4 items-center justify-between">
+      <div className="bg-surface p-4 rounded-lg border border-hairline shadow-none flex flex-col sm:flex-row gap-4 items-center justify-between">
         <form className="flex-1 w-full sm:max-w-xs relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-ink" />
           <input
             type="text"
             name="query"
             defaultValue={query}
             placeholder="Search food name..."
-            className="pl-9 w-full rounded-lg border border-gray-200 px-3 py-2 text-xs focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500"
+            className="pl-9 w-full rounded-lg border border-hairline px-3 py-2 text-xs focus:border-brand focus:ring-1 focus:ring-brand"
           />
           {statusFilter && <input type="hidden" name="status" value={statusFilter} />}
           {urgencyFilter && <input type="hidden" name="urgency" value={urgencyFilter} />}
@@ -102,7 +102,7 @@ export default async function AdminDonationsPage(props: {
             <AutoSubmitSelect
               name="status"
               defaultValue={statusFilter}
-              className="rounded-lg border-gray-200 shadow-xs focus:border-emerald-500 text-xs py-1.5"
+              className="rounded-lg border-hairline shadow-none focus:border-brand text-xs py-1.5"
             >
               <option value="">All Statuses</option>
               <option value="AVAILABLE">Available</option>
@@ -118,7 +118,7 @@ export default async function AdminDonationsPage(props: {
             <AutoSubmitSelect
               name="urgency"
               defaultValue={urgencyFilter}
-              className="rounded-lg border-gray-200 shadow-xs focus:border-emerald-500 text-xs py-1.5"
+              className="rounded-lg border-hairline shadow-none focus:border-brand text-xs py-1.5"
             >
               <option value="">All Urgencies</option>
               <option value="CRITICAL">Critical</option>
@@ -131,19 +131,19 @@ export default async function AdminDonationsPage(props: {
       </div>
 
       {/* Donations Table */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+      <div className="bg-surface rounded-lg shadow-none border border-hairline overflow-hidden">
         {error ? (
-          <div className="p-8 text-center text-red-500 text-sm">Failed to load donations.</div>
+          <div className="p-8 text-center text-danger text-sm">Failed to load donations.</div>
         ) : !donations || donations.length === 0 ? (
           <div className="p-12 text-center">
-            <Package className="mx-auto h-12 w-12 text-gray-300" />
-            <h3 className="mt-2 text-sm font-semibold text-gray-900">No donations matching criteria</h3>
-            <p className="text-xs text-gray-400 mt-1">Try resetting search filters.</p>
+            <Package className="mx-auto h-12 w-12 text-muted-ink" />
+            <h3 className="mt-2 text-sm font-semibold text-ink">No donations matching criteria</h3>
+            <p className="text-xs text-muted-ink mt-1">Try resetting search filters.</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-gray-100 text-xs">
-              <thead className="bg-gray-50/70 text-gray-600 font-bold uppercase tracking-wider">
+              <thead className="bg-canvas/70 text-body font-bold uppercase tracking-wider">
                 <tr>
                   <th scope="col" className="py-3.5 pl-6 pr-3 text-left">Food Details</th>
                   <th scope="col" className="px-3 py-3.5 text-left">Provider Org</th>
@@ -154,61 +154,61 @@ export default async function AdminDonationsPage(props: {
                   <th scope="col" className="px-3 py-3.5 text-left">Listed At</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100 bg-white">
+              <tbody className="divide-y divide-gray-100 bg-surface">
                 {donations.map((d: any) => {
                   const isExp = new Date(d.consume_before) <= new Date()
 
                   return (
-                    <tr key={d.id} className="hover:bg-gray-50/60 transition-colors">
-                      <td className="py-3.5 pl-6 pr-3 font-semibold text-gray-900">
+                    <tr key={d.id} className="hover:bg-canvas/60 transition-colors">
+                      <td className="py-3.5 pl-6 pr-3 font-semibold text-ink">
                         <div>
                           <span>{d.food_name}</span>
-                          <span className="text-[10px] text-gray-400 block font-normal">
+                          <span className="text-[10px] text-muted-ink block font-normal">
                             {d.category?.name || 'General'} • {d.food_type}
                           </span>
                         </div>
                       </td>
-                      <td className="px-3 py-3.5 text-gray-700">
+                      <td className="px-3 py-3.5 text-body">
                         <span className="font-semibold">{d.provider?.name}</span>
-                        <span className="text-[10px] text-gray-400 block">{d.provider?.city || 'India'}</span>
+                        <span className="text-[10px] text-muted-ink block">{d.provider?.city || 'India'}</span>
                       </td>
-                      <td className="px-3 py-3.5 text-gray-800 font-bold">
+                      <td className="px-3 py-3.5 text-body font-bold">
                         {d.quantity} {d.quantity_unit}
-                        <span className="text-[10px] text-gray-400 font-normal block">~{d.meals_estimate} meals</span>
+                        <span className="text-[10px] text-muted-ink font-normal block">~{d.meals_estimate} meals</span>
                       </td>
                       <td className="px-3 py-3.5">
                         <span
-                          className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                          className={`inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold ${
                             d.urgency === 'CRITICAL'
-                              ? 'bg-red-100 text-red-800'
+                              ? 'bg-danger-surface text-danger'
                               : d.urgency === 'HIGH'
-                              ? 'bg-orange-100 text-orange-800'
-                              : 'bg-emerald-100 text-emerald-800'
+                              ? 'bg-warning-surface text-ochre-text'
+                              : 'bg-sage text-brand'
                           }`}
                         >
                           {d.urgency}
                         </span>
                       </td>
-                      <td className="px-3 py-3.5 text-gray-600">
+                      <td className="px-3 py-3.5 text-body">
                         <span>{format(new Date(d.consume_before), 'PPp')}</span>
-                        {isExp && <span className="text-[10px] text-red-600 font-bold block">Past Expiry</span>}
+                        {isExp && <span className="text-[10px] text-danger font-bold block">Past Expiry</span>}
                       </td>
                       <td className="px-3 py-3.5">
                         <span
-                          className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                          className={`inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold ${
                             d.status === 'AVAILABLE'
-                              ? 'bg-amber-100 text-amber-800'
+                              ? 'bg-warning-surface text-ochre-text'
                               : d.status === 'MATCHED'
-                              ? 'bg-blue-100 text-blue-800'
+                              ? 'bg-subtle text-body'
                               : ['PICKED_UP', 'DELIVERED', 'DISTRIBUTED'].includes(d.status)
-                              ? 'bg-emerald-100 text-emerald-800'
-                              : 'bg-gray-100 text-gray-700'
+                              ? 'bg-sage text-brand'
+                              : 'bg-subtle text-body'
                           }`}
                         >
                           {d.status}
                         </span>
                       </td>
-                      <td className="px-3 py-3.5 text-gray-500 whitespace-nowrap">
+                      <td className="px-3 py-3.5 text-muted-ink whitespace-nowrap">
                         {format(new Date(d.created_at), 'MMM d, yyyy')}
                       </td>
                     </tr>
@@ -217,7 +217,7 @@ export default async function AdminDonationsPage(props: {
               </tbody>
             </table>
 
-            <div className="border-t border-gray-100 px-4 py-2">
+            <div className="border-t border-hairline px-4 py-2">
               <DataTablePagination
                 pageCount={pageCount}
                 totalItems={totalItems}

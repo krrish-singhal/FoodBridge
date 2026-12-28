@@ -23,13 +23,13 @@ export async function POST(req: NextRequest) {
     
     // Construct an HTML template (you can customize this based on email_data.token_hash etc)
     const html = `
-      <div style="font-family: sans-serif; padding: 20px;">
-        <h2>Hello ${user.user_metadata?.full_name || ''},</h2>
+      <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; border: 1px solid #E3E0D8; border-radius: 8px; background: #FFFFFF; color: #4E5651; line-height: 1.6;">
+        <h2 style="color: #141916;">Hello ${user.user_metadata?.full_name || ''},</h2>
         <p>Here is your action link from FoodBridge:</p>
-        <p><a href="${email_data?.confirmation_url || email_data?.recovery_url || '#'}" style="display:inline-block; padding:10px 20px; background-color:#16a34a; color:white; text-decoration:none; border-radius:5px;">Click Here</a></p>
-        <hr />
-        <p style="font-size: 12px; color: gray;">If the button above does not work, copy and paste this link into your browser:</p>
-        <p style="font-size: 12px; color: gray;">${email_data?.confirmation_url || email_data?.recovery_url || ''}</p>
+        <p><a href="${email_data?.confirmation_url || email_data?.recovery_url || '#'}" style="display:inline-block; padding:10px 20px; background-color:#183D2D; color:#FFFFFF; text-decoration:none; border-radius:6px;">Click Here</a></p>
+        <hr style="border: none; border-top: 1px solid #E3E0D8;" />
+        <p style="font-size: 12px; color: #5F6762;">If the button above does not work, copy and paste this link into your browser:</p>
+        <p style="font-size: 12px; color: #5F6762;">${email_data?.confirmation_url || email_data?.recovery_url || ''}</p>
       </div>
     `
 

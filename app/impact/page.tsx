@@ -1,5 +1,5 @@
 import { createClient } from '@/lib/supabase/server'
-import { Leaf, Users, Clock, CheckCircle } from 'lucide-react'
+import { Leaf, Users, CheckCircle } from 'lucide-react'
 import Link from 'next/link'
 
 export const revalidate = 3600 // Cache for 1 hour
@@ -46,76 +46,67 @@ export default async function ImpactDashboardPage() {
     .limit(5)
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
-      <header className="bg-white shadow-sm">
+    <div className="min-h-screen bg-canvas flex flex-col">
+      <header className="border-b border-hairline bg-surface">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
           <Link href="/" className="flex items-center space-x-2">
-            <Leaf className="h-6 w-6 text-green-600" />
-            <span className="font-bold text-xl text-green-800">FoodBridge</span>
+            <Leaf className="h-6 w-6 text-brand" />
+            <span className="font-semibold text-xl text-ink">FoodBridge</span>
           </Link>
           <div className="flex space-x-4">
-            <Link href="/login" className="text-gray-600 hover:text-green-600 px-3 py-2 text-sm font-medium">Log In</Link>
+            <Link href="/login" className="text-body hover:text-brand px-3 py-2 text-sm font-medium">Log In</Link>
           </div>
         </div>
       </header>
       
-      <main className="flex-grow pt-16 pb-16">
+      <main className="flex-grow py-14 md:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="text-center mb-16">
-            <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 tracking-tight mb-4">
-              Our Collective <span className="text-green-600">Impact</span>
+          <div className="mb-12">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-brand">Community impact</p>
+            <h1 className="text-4xl md:text-5xl text-ink tracking-tight mb-4">
+              A clearer picture of food rescued
             </h1>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Transparent, real-time metrics showing how FoodBridge is connecting surplus food with communities in need.
+            <p className="text-base text-body leading-relaxed max-w-2xl">
+              Live totals and recent completed donations show how FoodBridge connects surplus food with local communities.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
-            {/* Stat Card 1 */}
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 text-center flex flex-col items-center">
-              <div className="h-16 w-16 bg-green-100 rounded-full flex items-center justify-center mb-4">
-                <Leaf className="h-8 w-8 text-green-600" />
+          <div className="mb-14 grid grid-cols-1 overflow-hidden rounded-lg border border-hairline bg-surface md:grid-cols-2">
+            <div className="p-6 md:border-r md:border-hairline">
+              <div className="flex items-center gap-2 text-sm font-medium text-muted-ink">
+                <Leaf className="h-4 w-4 text-brand" aria-hidden="true" />
+                Meals rescued
               </div>
-              <h2 className="text-5xl font-black text-gray-900 mb-2">{totalMeals.toLocaleString()}</h2>
-              <p className="text-lg font-medium text-gray-500 uppercase tracking-wide">Meals Rescued</p>
+              <h2 className="mt-3 text-4xl font-semibold tracking-tight text-ink tabular-nums">{totalMeals.toLocaleString()}</h2>
+              <p className="mt-1 text-sm text-body">Meals estimated from completed donations</p>
             </div>
-
-            {/* Stat Card 2 */}
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 text-center flex flex-col items-center">
-              <div className="h-16 w-16 bg-blue-100 rounded-full flex items-center justify-center mb-4">
-                <Users className="h-8 w-8 text-blue-600" />
+            <div className="border-t border-hairline p-6 md:border-t-0">
+              <div className="flex items-center gap-2 text-sm font-medium text-muted-ink">
+                <Users className="h-4 w-4 text-brand" aria-hidden="true" />
+                Verified partners
               </div>
-              <h2 className="text-5xl font-black text-gray-900 mb-2">{orgCount || 0}</h2>
-              <p className="text-lg font-medium text-gray-500 uppercase tracking-wide">Verified Partners</p>
-            </div>
-
-            {/* Stat Card 3 */}
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 text-center flex flex-col items-center">
-              <div className="h-16 w-16 bg-amber-100 rounded-full flex items-center justify-center mb-4">
-                <Clock className="h-8 w-8 text-amber-600" />
-              </div>
-              <h2 className="text-5xl font-black text-gray-900 mb-2">~45m</h2>
-              <p className="text-lg font-medium text-gray-500 uppercase tracking-wide">Avg. Match Time</p>
+              <h2 className="mt-3 text-4xl font-semibold tracking-tight text-ink tabular-nums">{orgCount || 0}</h2>
+              <p className="mt-1 text-sm text-body">Organizations currently verified on the platform</p>
             </div>
           </div>
 
           {/* Recent Activity */}
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
-            <h3 className="text-2xl font-bold text-gray-900 mb-6">Recent Successful Rescues</h3>
+          <div className="rounded-lg border border-hairline bg-surface p-6 md:p-8">
+            <h3 className="mb-5 text-xl font-semibold text-ink">Recent completed donations</h3>
             
             {recentDonations && recentDonations.length > 0 ? (
-              <div className="space-y-6">
+              <div className="divide-y divide-hairline">
                 {recentDonations.map((d: any) => (
-                  <div key={d.id} className="flex items-start">
-                    <div className="flex-shrink-0 mt-1">
-                      <CheckCircle className="h-6 w-6 text-green-500" />
+                  <div key={d.id} className="flex items-start gap-3 py-4 first:pt-0 last:pb-0">
+                    <div className="mt-1 flex-shrink-0">
+                      <CheckCircle className="h-4 w-4 text-brand" />
                     </div>
-                    <div className="ml-4">
-                      <p className="text-lg font-medium text-gray-900">
-                        {d.quantity} {d.quantity_unit} of {d.food_name} rescued!
+                    <div>
+                      <p className="text-sm font-medium text-ink">
+                        {d.quantity} {d.quantity_unit} of {d.food_name} completed
                       </p>
-                      <p className="text-sm text-gray-500">
+                      <p className="mt-1 text-xs text-muted-ink">
                         Donated by a verified {d.provider?.type?.replace('_', ' ')?.toLowerCase() || 'partner'} • {new Date(d.updated_at).toLocaleDateString()}
                       </p>
                     </div>
@@ -123,20 +114,20 @@ export default async function ImpactDashboardPage() {
                 ))}
               </div>
             ) : (
-              <p className="text-gray-500">No recent rescues found yet.</p>
+              <p className="text-muted-ink">No recent rescues found yet.</p>
             )}
           </div>
 
         </div>
       </main>
 
-      <footer className="bg-white border-t border-gray-200 mt-auto">
+      <footer className="mt-auto border-t border-hairline bg-canvas">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row justify-between items-center">
           <div className="flex items-center space-x-2 mb-4 md:mb-0">
-            <Leaf className="h-5 w-5 text-green-600" />
-            <span className="font-semibold text-gray-900">FoodBridge</span>
+            <Leaf className="h-5 w-5 text-brand" />
+            <span className="font-semibold text-ink">FoodBridge</span>
           </div>
-          <p className="text-sm text-gray-500">© 2026 FoodBridge. All rights reserved.</p>
+          <p className="text-sm text-muted-ink">© 2026 FoodBridge. All rights reserved.</p>
         </div>
       </footer>
     </div>

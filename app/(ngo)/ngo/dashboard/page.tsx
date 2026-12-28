@@ -22,7 +22,7 @@ export default async function NgoDashboard() {
 
   if (!memberData) {
     return (
-      <div className="p-12 text-center text-gray-500">
+      <div className="p-12 text-center text-muted-ink">
         Please complete your organization registration first.
       </div>
     )
@@ -53,69 +53,65 @@ export default async function NgoDashboard() {
       {/* Welcome & Status */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-2xl font-semibold text-gray-900">NGO Dashboard</h1>
-          <p className="text-sm text-gray-500 mt-1">
+          <h1 className="text-2xl font-semibold text-ink">NGO Dashboard</h1>
+          <p className="text-sm text-muted-ink mt-1">
             Welcome back. Your organization is 
             {orgData?.verification_status === 'VERIFIED' ? (
-              <span className="text-green-600 font-medium inline-flex items-center ml-1"><CheckCircle2 className="w-4 h-4 mr-1"/> Verified</span>
+              <span className="text-brand font-medium inline-flex items-center ml-1"><CheckCircle2 className="w-4 h-4 mr-1"/> Verified</span>
             ) : (
-              <span className="text-yellow-600 font-medium inline-flex items-center ml-1"><AlertCircle className="w-4 h-4 mr-1"/> {orgData?.verification_status}</span>
+              <span className="text-ochre-text font-medium inline-flex items-center ml-1"><AlertCircle className="w-4 h-4 mr-1"/> {orgData?.verification_status}</span>
             )}
           </p>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="overflow-hidden rounded-lg bg-card border border-border shadow-sm">
-          <div className="p-5">
-            <dt className="truncate text-sm font-medium text-muted-foreground">Available Matches</dt>
-            <dd className="mt-1 text-3xl font-semibold tracking-tight text-foreground">{pendingMatchesCount || 0}</dd>
-          </div>
+      <div className="grid grid-cols-1 divide-y divide-hairline overflow-hidden rounded-lg border border-hairline bg-surface sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
+        <div className="p-5">
+          <dt className="text-xs font-medium uppercase tracking-wider text-muted-ink">Available matches</dt>
+          <dd className="mt-2 text-3xl font-semibold tracking-tight text-ink tabular-nums">{pendingMatchesCount || 0}</dd>
+          <p className="mt-1 text-xs text-body">Awaiting response</p>
         </div>
-        <div className="overflow-hidden rounded-lg bg-card border border-border shadow-sm">
-          <div className="p-5">
-            <dt className="truncate text-sm font-medium text-muted-foreground">Upcoming Pickups</dt>
-            <dd className="mt-1 text-3xl font-semibold tracking-tight text-foreground">{upcomingPickupsCount || 0}</dd>
-          </div>
+        <div className="p-5">
+          <dt className="text-xs font-medium uppercase tracking-wider text-muted-ink">Upcoming pickups</dt>
+          <dd className="mt-2 text-3xl font-semibold tracking-tight text-ink tabular-nums">{upcomingPickupsCount || 0}</dd>
+          <p className="mt-1 text-xs text-body">Scheduled or in progress</p>
         </div>
-        <div className="overflow-hidden rounded-lg bg-card border border-border shadow-sm">
-          <div className="p-5">
-            <dt className="truncate text-sm font-medium text-muted-foreground">Food Received (Total)</dt>
-            <dd className="mt-1 text-3xl font-semibold tracking-tight text-foreground">0 kg</dd>
-          </div>
+        <div className="p-5">
+          <dt className="text-xs font-medium uppercase tracking-wider text-muted-ink">Food received</dt>
+          <dd className="mt-2 text-3xl font-semibold tracking-tight text-ink">—</dd>
+          <p className="mt-1 text-xs text-body">Total weight not tracked</p>
         </div>
-        <div className="overflow-hidden rounded-lg bg-card border border-border shadow-sm">
-          <div className="p-5">
-            <dt className="truncate text-sm font-medium text-muted-foreground">Reliability Score</dt>
-            <dd className="mt-1 text-3xl font-semibold tracking-tight text-primary">100%</dd>
-          </div>
+        <div className="p-5">
+          <dt className="text-xs font-medium uppercase tracking-wider text-muted-ink">Reliability score</dt>
+          <dd className="mt-2 text-2xl font-semibold tracking-tight text-ink">Not tracked</dd>
+          <p className="mt-1 text-xs text-body">No score available</p>
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Recommended Matches Table */}
-        <div className="bg-card border border-border shadow-sm rounded-lg overflow-hidden flex flex-col">
-          <div className="px-4 py-4 sm:px-6 border-b border-border bg-muted/30 flex justify-between items-center">
+        <div className="bg-surface border border-hairline rounded-lg overflow-hidden flex flex-col">
+          <div className="px-4 py-4 sm:px-6 border-b border-hairline bg-subtle flex justify-between items-center">
             <h3 className="text-base font-semibold leading-6 text-foreground flex items-center">
-              <MapPin className="w-5 h-5 mr-2 text-primary" />
+              <MapPin className="w-5 h-5 mr-2 text-brand" />
               Recommended Matches
             </h3>
-            <Link href="/ngo/donations" className="text-sm font-medium text-primary hover:underline">View all</Link>
+            <Link href="/ngo/donations" className="text-sm font-medium text-brand hover:underline">View all</Link>
           </div>
           <div className="flex-1 p-0">
             {!recentMatches || recentMatches.length === 0 ? (
-              <div className="p-6 text-center text-sm text-muted-foreground">
+              <div className="p-6 text-sm text-muted-ink">
                 <p>No new matches available right now.</p>
               </div>
             ) : (
-              <ul className="divide-y divide-gray-200">
+              <ul className="divide-y divide-hairline">
                 {recentMatches.map((m: any) => (
-                  <li key={m.id} className="p-4 hover:bg-gray-50 flex justify-between items-center">
+                  <li key={m.id} className="p-4 hover:bg-canvas flex justify-between items-center">
                     <div>
                       {/* @ts-ignore */}
-                      <p className="text-sm font-medium text-gray-900">{m.donation?.food_name}</p>
+                      <p className="text-sm font-medium text-ink">{m.donation?.food_name}</p>
                       {/* @ts-ignore */}
-                      <p className="text-xs text-gray-500">{m.donation?.quantity} {m.donation?.quantity_unit} • Score {m.score}%</p>
+                      <p className="text-xs text-muted-ink">{m.donation?.quantity} {m.donation?.quantity_unit} • Score {m.score}%</p>
                     </div>
                   </li>
                 ))}
@@ -125,14 +121,14 @@ export default async function NgoDashboard() {
         </div>
 
         {/* Upcoming Pickups */}
-        <div className="bg-card border border-border shadow-sm rounded-lg overflow-hidden flex flex-col">
-          <div className="px-4 py-4 sm:px-6 border-b border-border bg-muted/30">
+        <div className="bg-surface border border-hairline rounded-lg overflow-hidden flex flex-col">
+          <div className="px-4 py-4 sm:px-6 border-b border-hairline bg-subtle">
             <h3 className="text-base font-semibold leading-6 text-foreground flex items-center">
-              <Truck className="w-5 h-5 mr-2 text-primary" />
+              <Truck className="w-5 h-5 mr-2 text-brand" />
               Upcoming Pickups
             </h3>
           </div>
-          <div className="p-6 text-center text-sm text-muted-foreground flex-1 flex items-center justify-center">
+          <div className="p-6 text-sm text-muted-ink flex-1 flex items-center justify-center">
             <p>No scheduled pickups.</p>
           </div>
         </div>

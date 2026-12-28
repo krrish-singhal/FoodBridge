@@ -30,46 +30,46 @@ export default async function AdminVerificationsPage() {
     <div className="max-w-7xl mx-auto space-y-6">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-2xl font-semibold text-gray-900">Pending Verifications</h1>
-          <p className="text-sm text-gray-500 mt-1">Review and approve new organization registrations.</p>
+          <h1 className="text-2xl font-semibold text-ink">Pending Verifications</h1>
+          <p className="text-sm text-muted-ink mt-1">Review and approve new organization registrations.</p>
         </div>
       </div>
 
-      <div className="bg-white shadow sm:rounded-lg overflow-hidden">
+      <div className="bg-surface shadow sm:rounded-lg overflow-hidden">
         {error ? (
-          <div className="p-6 text-center text-red-500">Failed to load verifications.</div>
+          <div className="p-6 text-center text-danger">Failed to load verifications.</div>
         ) : !verifications || verifications.length === 0 ? (
           <div className="p-12 text-center">
-            <Shield className="mx-auto h-12 w-12 text-gray-400" />
-            <h3 className="mt-2 text-sm font-semibold text-gray-900">All caught up</h3>
-            <p className="mt-1 text-sm text-gray-500">There are no pending organization verifications.</p>
+            <Shield className="mx-auto h-12 w-12 text-muted-ink" />
+            <h3 className="mt-2 text-sm font-semibold text-ink">All caught up</h3>
+            <p className="mt-1 text-sm text-muted-ink">There are no pending organization verifications.</p>
           </div>
         ) : (
           <ul className="divide-y divide-gray-200">
             {verifications.map((v: any) => (
-              <li key={v.id} className="p-6 hover:bg-gray-50 transition-colors">
+              <li key={v.id} className="p-6 hover:bg-canvas transition-colors">
                 <div className="flex items-center justify-between">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center space-x-3">
-                      <p className="text-sm font-medium text-gray-900 truncate">
+                      <p className="text-sm font-medium text-ink truncate">
                         {/* @ts-ignore */}
                         {v.organization?.name}
                       </p>
-                      <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium
-                        ${v.status === 'PENDING' ? 'bg-yellow-100 text-yellow-800' : 'bg-blue-100 text-blue-800'}`}>
+                      <span className={`inline-flex items-center rounded-md px-2.5 py-0.5 text-xs font-medium
+                        ${v.status === 'PENDING' ? 'bg-warning-surface text-ochre-text' : 'bg-subtle text-body'}`}>
                         {v.status}
                       </span>
                     </div>
                     <div className="mt-2 flex flex-col sm:flex-row sm:space-x-6">
-                      <div className="flex items-center text-sm text-gray-500">
+                      <div className="flex items-center text-sm text-muted-ink">
                         {/* @ts-ignore */}
                         <span className="font-semibold mr-1">Type:</span> {v.organization?.type}
                       </div>
-                      <div className="flex items-center text-sm text-gray-500 mt-1 sm:mt-0">
+                      <div className="flex items-center text-sm text-muted-ink mt-1 sm:mt-0">
                         {/* @ts-ignore */}
                         <span className="font-semibold mr-1">Location:</span> {v.organization?.city}, {v.organization?.country}
                       </div>
-                      <div className="flex items-center text-sm text-gray-500 mt-1 sm:mt-0">
+                      <div className="flex items-center text-sm text-muted-ink mt-1 sm:mt-0">
                         {/* @ts-ignore */}
                         <span className="font-semibold mr-1">Contact:</span> {v.organization?.email}
                       </div>

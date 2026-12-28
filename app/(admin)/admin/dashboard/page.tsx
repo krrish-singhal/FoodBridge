@@ -34,29 +34,29 @@ export default async function AdminDashboard() {
   return (
     <div className="max-w-7xl mx-auto space-y-8">
       <div className="flex justify-between items-center">
-        <h1 className="text-2xl font-semibold text-gray-900">Platform Overview</h1>
+        <h1 className="text-2xl font-semibold text-ink">Platform Overview</h1>
       </div>
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="overflow-hidden rounded-lg bg-card border border-border shadow-sm">
+        <div className="overflow-hidden rounded-lg bg-card border border-border shadow-none">
           <div className="p-5">
             <dt className="truncate text-sm font-medium text-muted-foreground">Verified Organizations</dt>
             <dd className="mt-1 text-3xl font-semibold tracking-tight text-foreground">{verifiedCount || 0}</dd>
           </div>
         </div>
-        <div className="overflow-hidden rounded-lg bg-card border border-border shadow-sm">
+        <div className="overflow-hidden rounded-lg bg-card border border-border shadow-none">
           <div className="p-5">
             <dt className="truncate text-sm font-medium text-muted-foreground">Pending Verifications</dt>
-            <dd className="mt-1 text-3xl font-semibold tracking-tight text-amber-600">{pendingCount || 0}</dd>
+            <dd className="mt-1 text-3xl font-semibold tracking-tight text-ochre-text">{pendingCount || 0}</dd>
           </div>
         </div>
-        <div className="overflow-hidden rounded-lg bg-card border border-border shadow-sm">
+        <div className="overflow-hidden rounded-lg bg-card border border-border shadow-none">
           <div className="p-5">
             <dt className="truncate text-sm font-medium text-muted-foreground">Total Matches (Today)</dt>
             <dd className="mt-1 text-3xl font-semibold tracking-tight text-foreground">{matchesCount || 0}</dd>
           </div>
         </div>
-        <div className="overflow-hidden rounded-lg bg-card border border-border shadow-sm">
+        <div className="overflow-hidden rounded-lg bg-card border border-border shadow-none">
           <div className="p-5">
             <dt className="truncate text-sm font-medium text-muted-foreground">Failed Pickups</dt>
             <dd className="mt-1 text-3xl font-semibold tracking-tight text-destructive">{failedPickupsCount || 0}</dd>
@@ -65,7 +65,7 @@ export default async function AdminDashboard() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <div className="bg-card border border-border shadow-sm rounded-lg overflow-hidden flex flex-col">
+        <div className="bg-card border border-border shadow-none rounded-lg overflow-hidden flex flex-col">
           <div className="px-4 py-4 sm:px-6 border-b border-border bg-muted/30 flex justify-between items-center">
             <h3 className="text-base font-semibold leading-6 text-foreground flex items-center">
               <Users className="w-5 h-5 mr-2 text-primary" />
@@ -81,14 +81,14 @@ export default async function AdminDashboard() {
             ) : (
               <ul className="divide-y divide-gray-200">
                 {recentVerifications.map((v) => (
-                  <li key={v.id} className="p-4 hover:bg-gray-50 flex justify-between items-center">
+                  <li key={v.id} className="p-4 hover:bg-canvas flex justify-between items-center">
                     <div>
                       {/* @ts-ignore */}
-                      <p className="text-sm font-medium text-gray-900">{v.organization?.name}</p>
+                      <p className="text-sm font-medium text-ink">{v.organization?.name}</p>
                       {/* @ts-ignore */}
-                      <p className="text-xs text-gray-500">{v.organization?.type}</p>
+                      <p className="text-xs text-muted-ink">{v.organization?.type}</p>
                     </div>
-                    <span className="inline-flex items-center rounded-full bg-yellow-100 px-2.5 py-0.5 text-xs font-medium text-yellow-800">
+                    <span className="inline-flex items-center rounded-md bg-warning-surface px-2.5 py-0.5 text-xs font-medium text-ochre-text">
                       {v.status}
                     </span>
                   </li>
@@ -98,7 +98,7 @@ export default async function AdminDashboard() {
           </div>
         </div>
 
-        <div className="bg-card border border-border shadow-sm rounded-lg overflow-hidden flex flex-col">
+        <div className="bg-card border border-border shadow-none rounded-lg overflow-hidden flex flex-col">
           <div className="px-4 py-4 sm:px-6 border-b border-border bg-muted/30 flex items-center">
             <h3 className="text-base font-semibold leading-6 text-foreground flex items-center">
               <Activity className="w-5 h-5 mr-2 text-primary" />
@@ -114,8 +114,8 @@ export default async function AdminDashboard() {
               </>
             ) : (
               <>
-                <Activity className="w-12 h-12 text-green-500 mb-3 mx-auto" />
-                <p className="text-green-700 font-medium">All systems operational.</p>
+                <Activity className="w-12 h-12 text-brand mb-3 mx-auto" />
+                <p className="text-brand font-medium">All systems operational.</p>
                 <p className="mt-1">No critical alerts requiring attention.</p>
               </>
             )}

@@ -73,20 +73,20 @@ export default async function AdminOrganizationsPage(
     <div className="max-w-7xl mx-auto space-y-6">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-2xl font-semibold text-gray-900">Organizations</h1>
-          <p className="text-sm text-gray-500 mt-1">Manage registered providers and NGOs.</p>
+          <h1 className="text-2xl font-semibold text-ink">Organizations</h1>
+          <p className="text-sm text-muted-ink mt-1">Manage registered providers and NGOs.</p>
         </div>
       </div>
 
-      <div className="bg-white p-4 shadow sm:rounded-lg flex flex-col sm:flex-row gap-4 items-center justify-between">
+      <div className="bg-surface p-4 shadow sm:rounded-lg flex flex-col sm:flex-row gap-4 items-center justify-between">
         <form className="flex-1 w-full sm:max-w-xs relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-ink" />
           <input 
             type="text" 
             name="query" 
             defaultValue={query} 
             placeholder="Search organizations..." 
-            className="pl-9 w-full rounded-md border-gray-300 shadow-sm focus:border-green-500 focus:ring-green-500 sm:text-sm"
+            className="pl-9 w-full rounded-md border-control shadow-none focus:border-brand focus:ring-brand sm:text-sm"
           />
           {typeFilter && <input type="hidden" name="type" value={typeFilter} />}
           {statusFilter && <input type="hidden" name="status" value={statusFilter} />}
@@ -98,7 +98,7 @@ export default async function AdminOrganizationsPage(
             <AutoSubmitSelect
               name="type"
               defaultValue={typeFilter}
-              className="rounded-md border-gray-300 shadow-sm focus:border-green-500 focus:ring-green-500 sm:text-sm"
+              className="rounded-md border-control shadow-none focus:border-brand focus:ring-brand sm:text-sm"
             >
               <option value="">All Types</option>
               <option value="RESTAURANT">Restaurant</option>
@@ -114,7 +114,7 @@ export default async function AdminOrganizationsPage(
             <AutoSubmitSelect
               name="status"
               defaultValue={statusFilter}
-              className="rounded-md border-gray-300 shadow-sm focus:border-green-500 focus:ring-green-500 sm:text-sm"
+              className="rounded-md border-control shadow-none focus:border-brand focus:ring-brand sm:text-sm"
             >
               <option value="">All Statuses</option>
               <option value="PENDING">Pending</option>
@@ -126,60 +126,60 @@ export default async function AdminOrganizationsPage(
         </div>
       </div>
 
-      <div className="bg-white shadow sm:rounded-lg overflow-hidden">
+      <div className="bg-surface shadow sm:rounded-lg overflow-hidden">
         {error ? (
-          <div className="p-6 text-center text-red-500">Failed to load organizations.</div>
+          <div className="p-6 text-center text-danger">Failed to load organizations.</div>
         ) : !organizations || organizations.length === 0 ? (
           <div className="p-12 text-center">
-            <Building2 className="mx-auto h-12 w-12 text-gray-400" />
-            <h3 className="mt-2 text-sm font-semibold text-gray-900">No organizations found</h3>
-            <p className="mt-1 text-sm text-gray-500">There are no organizations registered on the platform yet.</p>
+            <Building2 className="mx-auto h-12 w-12 text-muted-ink" />
+            <h3 className="mt-2 text-sm font-semibold text-ink">No organizations found</h3>
+            <p className="mt-1 text-sm text-muted-ink">There are no organizations registered on the platform yet.</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-gray-300">
-              <thead className="bg-gray-50">
+              <thead className="bg-canvas">
                 <tr>
-                  <th scope="col" className="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">
+                  <th scope="col" className="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-ink sm:pl-6">
                     Name
                   </th>
-                  <th scope="col" className="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">
+                  <th scope="col" className="px-3 py-3.5 text-left text-sm font-semibold text-ink">
                     Type
                   </th>
-                  <th scope="col" className="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">
+                  <th scope="col" className="px-3 py-3.5 text-left text-sm font-semibold text-ink">
                     Location
                   </th>
-                  <th scope="col" className="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">
+                  <th scope="col" className="px-3 py-3.5 text-left text-sm font-semibold text-ink">
                     Status
                   </th>
-                  <th scope="col" className="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">
+                  <th scope="col" className="px-3 py-3.5 text-left text-sm font-semibold text-ink">
                     Registered
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-200 bg-white">
+              <tbody className="divide-y divide-gray-200 bg-surface">
                 {organizations.map((org) => (
                   <tr key={org.id}>
-                    <td className="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">
+                    <td className="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-ink sm:pl-6">
                       <div className="font-semibold">{org.name}</div>
-                      {org.public_id && <div className="text-xs text-gray-500 font-mono mt-0.5">{org.public_id}</div>}
+                      {org.public_id && <div className="text-xs text-muted-ink font-mono mt-0.5">{org.public_id}</div>}
                     </td>
-                    <td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+                    <td className="whitespace-nowrap px-3 py-4 text-sm text-muted-ink">
                       {org.type}
                     </td>
-                    <td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+                    <td className="whitespace-nowrap px-3 py-4 text-sm text-muted-ink">
                       {org.city}, {org.country}
                     </td>
                     <td className="whitespace-nowrap px-3 py-4 text-sm">
                       <span className={`inline-flex items-center rounded-md px-2 py-1 text-xs font-medium ring-1 ring-inset ${
-                        org.verification_status === 'VERIFIED' ? 'bg-green-50 text-green-700 ring-green-600/20' :
-                        org.verification_status === 'REJECTED' ? 'bg-red-50 text-red-700 ring-red-600/20' :
-                        'bg-yellow-50 text-yellow-800 ring-yellow-600/20'
+                        org.verification_status === 'VERIFIED' ? 'bg-sage text-brand ring-brand/20' :
+                        org.verification_status === 'REJECTED' ? 'bg-danger-surface text-danger ring-danger/20' :
+                        'bg-warning-surface text-ochre-text ring-ochre/20'
                       }`}>
                         {org.verification_status}
                       </span>
                     </td>
-                    <td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+                    <td className="whitespace-nowrap px-3 py-4 text-sm text-muted-ink">
                       {format(new Date(org.created_at), 'PP')}
                     </td>
                   </tr>
@@ -187,7 +187,7 @@ export default async function AdminOrganizationsPage(
               </tbody>
             </table>
             
-            <div className="border-t border-gray-200 px-4 py-2">
+            <div className="border-t border-hairline px-4 py-2">
               <DataTablePagination
                 pageCount={pageCount}
                 totalItems={totalItems}

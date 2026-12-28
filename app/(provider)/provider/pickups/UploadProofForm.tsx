@@ -51,12 +51,12 @@ export function UploadProofForm({ pickupId }: { pickupId: string }) {
   }
 
   if (uploaded) {
-    return <span className="text-xs text-green-600 flex items-center mt-2"><FileImage className="w-3 h-3 mr-1"/> Proof Uploaded</span>
+    return <span className="text-xs text-brand flex items-center mt-2"><FileImage className="w-3 h-3 mr-1"/> Proof Uploaded</span>
   }
 
   return (
     <div className="mt-2 relative">
-      <label className="flex items-center space-x-2 text-xs font-medium text-blue-600 hover:text-blue-500 cursor-pointer">
+      <label className="flex items-center space-x-2 text-xs font-medium text-body hover:text-body cursor-pointer">
         {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
         <span>Upload Pickup Proof (Photo)</span>
         <input 
@@ -67,7 +67,7 @@ export function UploadProofForm({ pickupId }: { pickupId: string }) {
           disabled={loading}
         />
       </label>
-      {error && <span className="text-xs text-red-500 block mt-1">{error}</span>}
+      {error && <span className="text-xs text-danger block mt-1">{error}</span>}
     </div>
   )
 }

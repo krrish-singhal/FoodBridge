@@ -38,33 +38,33 @@ export async function getLiveAnalyticsData(): Promise<AnalyticsData> {
       label: 'Verified Active',
       value: verifiedPartners,
       percentage: totalPartners > 0 ? (verifiedPartners / totalPartners) * 100 : 0,
-      color: '#10b981', // emerald
-      badgeBg: '#ecfdf5',
-      textColor: '#047857'
+      color: 'var(--chart-1)',
+      badgeBg: 'var(--sage)',
+      textColor: 'var(--brand)'
     },
     {
       label: 'Under Review',
       value: underReviewPartners,
       percentage: totalPartners > 0 ? (underReviewPartners / totalPartners) * 100 : 0,
-      color: '#3b82f6', // blue
-      badgeBg: '#eff6ff',
-      textColor: '#1d4ed8'
+      color: 'var(--chart-4)',
+      badgeBg: 'var(--subtle-surface)',
+      textColor: 'var(--body)'
     },
     {
       label: 'Pending Approval',
       value: pendingPartners,
       percentage: totalPartners > 0 ? (pendingPartners / totalPartners) * 100 : 0,
-      color: '#f59e0b', // amber
-      badgeBg: '#fffbeb',
-      textColor: '#b45309'
+      color: 'var(--chart-3)',
+      badgeBg: 'var(--warning-surface)',
+      textColor: 'var(--ochre-text)'
     },
     {
       label: 'Rejected',
       value: rejectedPartners,
       percentage: totalPartners > 0 ? (rejectedPartners / totalPartners) * 100 : 0,
-      color: '#f43f5e', // rose
-      badgeBg: '#fff1f2',
-      textColor: '#be123c'
+      color: 'var(--danger)',
+      badgeBg: 'var(--danger-surface)',
+      textColor: 'var(--danger)'
     }
   ]
 
@@ -76,12 +76,12 @@ export async function getLiveAnalyticsData(): Promise<AnalyticsData> {
   })
 
   const sectorConfigs = [
-    { key: 'NGO', label: 'NGOs & Non-Profits', color: '#8b5cf6', badgeBg: '#f5f3ff', textColor: '#6d28d9' },
-    { key: 'RESTAURANT', label: 'Restaurants & Cafes', color: '#06b6d4', badgeBg: '#ecfeff', textColor: '#0e7490' },
-    { key: 'OTHER', label: 'Food Outlets & Others', color: '#64748b', badgeBg: '#f8fafc', textColor: '#334155' },
-    { key: 'CATERER', label: 'Caterers & Kitchens', color: '#f97316', badgeBg: '#fff7ed', textColor: '#c2410c' },
-    { key: 'EVENT_ORGANIZER', label: 'Event Organizers', color: '#ec4899', badgeBg: '#fdf2f8', textColor: '#be185d' },
-    { key: 'HOTEL', label: 'Hotels & Banquets', color: '#eab308', badgeBg: '#fefce8', textColor: '#a16207' },
+    { key: 'NGO', label: 'NGOs & Non-Profits', color: 'var(--chart-1)', badgeBg: 'var(--sage)', textColor: 'var(--brand)' },
+    { key: 'RESTAURANT', label: 'Restaurants & Cafes', color: 'var(--chart-2)', badgeBg: 'var(--sage)', textColor: 'var(--brand)' },
+    { key: 'OTHER', label: 'Food Outlets & Others', color: 'var(--chart-4)', badgeBg: 'var(--subtle-surface)', textColor: 'var(--body)' },
+    { key: 'CATERER', label: 'Caterers & Kitchens', color: 'var(--chart-3)', badgeBg: 'var(--warning-surface)', textColor: 'var(--ochre-text)' },
+    { key: 'EVENT_ORGANIZER', label: 'Event Organizers', color: 'var(--chart-4)', badgeBg: 'var(--subtle-surface)', textColor: 'var(--body)' },
+    { key: 'HOTEL', label: 'Hotels & Banquets', color: 'var(--chart-2)', badgeBg: 'var(--sage)', textColor: 'var(--brand)' },
   ]
 
   const sectorDistribution = sectorConfigs.map(s => {

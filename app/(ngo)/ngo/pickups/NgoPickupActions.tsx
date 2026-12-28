@@ -50,14 +50,14 @@ export function NgoPickupActions({
     <div className="flex flex-col items-end space-y-2 mt-3 sm:mt-0">
       {/* Active OTP Card for coordinator */}
       {otpCode && !isOtpUsed && (
-        <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-center min-w-[200px]">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800 block">
+        <div className="bg-sage border border-hairline rounded-lg p-3 text-center min-w-[200px]">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-brand block">
             Handover OTP (Share with Donor)
           </span>
-          <span className="text-2xl font-mono font-extrabold text-emerald-900 tracking-widest block mt-0.5">
+          <span className="text-2xl font-mono font-extrabold text-brand tracking-widest block mt-0.5">
             {otpCode}
           </span>
-          <span className="text-[10px] text-emerald-600 font-medium block mt-0.5">
+          <span className="text-[10px] text-brand font-medium block mt-0.5">
             Provide to kitchen staff at collection
           </span>
         </div>
@@ -69,7 +69,7 @@ export function NgoPickupActions({
           <button
             onClick={() => handleMilestone('DELIVERED')}
             disabled={loading}
-            className="inline-flex items-center px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 disabled:opacity-50"
+            className="inline-flex items-center px-3 py-1.5 rounded-lg bg-brand text-white text-xs font-semibold hover:bg-brand-hover disabled:opacity-50"
           >
             {loading && <Loader2 className="w-3.5 h-3.5 mr-1 animate-spin" />}
             Confirm Delivered to Hub
@@ -80,7 +80,7 @@ export function NgoPickupActions({
           <button
             onClick={() => handleMilestone('DISTRIBUTED')}
             disabled={loading}
-            className="inline-flex items-center px-3 py-1.5 rounded-lg bg-teal-600 text-white text-xs font-semibold hover:bg-teal-700 disabled:opacity-50"
+            className="inline-flex items-center px-3 py-1.5 rounded-lg bg-brand text-white text-xs font-semibold hover:bg-brand-hover disabled:opacity-50"
           >
             {loading && <Loader2 className="w-3.5 h-3.5 mr-1 animate-spin" />}
             Confirm Distributed to Beneficiaries
@@ -91,9 +91,9 @@ export function NgoPickupActions({
         {['PICKED_UP', 'DELIVERED', 'DISTRIBUTED'].includes(donationStatus) && (
           <button
             onClick={() => setShowRating(true)}
-            className="inline-flex items-center px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50 text-amber-900 text-xs font-semibold hover:bg-amber-100"
+            className="inline-flex items-center px-3 py-1.5 rounded-lg border border-hairline bg-warning-surface text-ochre-text text-xs font-semibold hover:bg-warning-surface"
           >
-            <Star className="w-3.5 h-3.5 mr-1 text-amber-500 fill-current" />
+            <Star className="w-3.5 h-3.5 mr-1 text-ochre-text fill-current" />
             Rate Donor
           </button>
         )}

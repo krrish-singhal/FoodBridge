@@ -61,20 +61,20 @@ export default async function AdminUsersPage(
     <div className="max-w-7xl mx-auto space-y-6">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-2xl font-semibold text-gray-900">User Management</h1>
-          <p className="text-sm text-gray-500 mt-1">View registered platform users and their roles.</p>
+          <h1 className="text-2xl font-semibold text-ink">User Management</h1>
+          <p className="text-sm text-muted-ink mt-1">View registered platform users and their roles.</p>
         </div>
       </div>
       
-      <div className="bg-white p-4 shadow sm:rounded-lg flex flex-col sm:flex-row gap-4 items-center justify-between">
+      <div className="bg-surface p-4 shadow sm:rounded-lg flex flex-col sm:flex-row gap-4 items-center justify-between">
         <form className="flex-1 w-full sm:max-w-xs relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-ink" />
           <input 
             type="text" 
             name="query" 
             defaultValue={query} 
             placeholder="Search users..." 
-            className="pl-9 w-full rounded-md border-gray-300 shadow-sm focus:border-green-500 focus:ring-green-500 sm:text-sm"
+            className="pl-9 w-full rounded-md border-control shadow-none focus:border-brand focus:ring-brand sm:text-sm"
           />
           {roleFilter && <input type="hidden" name="role" value={roleFilter} />}
         </form>
@@ -84,7 +84,7 @@ export default async function AdminUsersPage(
             <AutoSubmitSelect
               name="role"
               defaultValue={roleFilter}
-              className="rounded-md border-gray-300 shadow-sm focus:border-green-500 focus:ring-green-500 sm:text-sm"
+              className="rounded-md border-control shadow-none focus:border-brand focus:ring-brand sm:text-sm"
             >
               <option value="">All Roles</option>
               <option value="ADMIN">Admin</option>
@@ -95,43 +95,43 @@ export default async function AdminUsersPage(
         </div>
       </div>
 
-      <div className="bg-white shadow sm:rounded-lg overflow-hidden">
+      <div className="bg-surface shadow sm:rounded-lg overflow-hidden">
         {error ? (
-          <div className="p-6 text-center text-red-500">Failed to load users.</div>
+          <div className="p-6 text-center text-danger">Failed to load users.</div>
         ) : !profiles || profiles.length === 0 ? (
           <div className="p-12 text-center">
-            <Users className="mx-auto h-12 w-12 text-gray-400" />
-            <h3 className="mt-2 text-sm font-semibold text-gray-900">No users found</h3>
+            <Users className="mx-auto h-12 w-12 text-muted-ink" />
+            <h3 className="mt-2 text-sm font-semibold text-ink">No users found</h3>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-gray-200">
-              <thead className="bg-gray-50">
+              <thead className="bg-canvas">
                 <tr>
-                  <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">User</th>
-                  <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Contact</th>
-                  <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Role</th>
-                  <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Joined</th>
+                  <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-muted-ink uppercase tracking-wider">User</th>
+                  <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-muted-ink uppercase tracking-wider">Contact</th>
+                  <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-muted-ink uppercase tracking-wider">Role</th>
+                  <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-muted-ink uppercase tracking-wider">Joined</th>
                 </tr>
               </thead>
-              <tbody className="bg-white divide-y divide-gray-200">
+              <tbody className="bg-surface divide-y divide-gray-200">
                 {profiles.map((profile: any) => (
-                  <tr key={profile.id} className="hover:bg-gray-50">
+                  <tr key={profile.id} className="hover:bg-canvas">
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="text-sm font-medium text-gray-900">{profile.full_name}</div>
+                      <div className="text-sm font-medium text-ink">{profile.full_name}</div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="text-sm text-gray-900">{profile.email}</div>
-                      {profile.phone && <div className="text-sm text-gray-500">{profile.phone}</div>}
+                      <div className="text-sm text-ink">{profile.email}</div>
+                      {profile.phone && <div className="text-sm text-muted-ink">{profile.phone}</div>}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <span className="inline-flex items-center rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-medium text-blue-800">
+                      <span className="inline-flex items-center rounded-md bg-subtle px-2.5 py-0.5 text-xs font-medium text-body">
                         {profile.role}
                       </span>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-muted-ink">
                       <div className="flex items-center">
-                        <Clock className="mr-1.5 h-4 w-4 text-gray-400" />
+                        <Clock className="mr-1.5 h-4 w-4 text-muted-ink" />
                         {format(new Date(profile.created_at), 'MMM d, yyyy')}
                       </div>
                     </td>
@@ -140,7 +140,7 @@ export default async function AdminUsersPage(
               </tbody>
             </table>
             
-            <div className="border-t border-gray-200 px-4 py-2">
+            <div className="border-t border-hairline px-4 py-2">
               <DataTablePagination
                 pageCount={pageCount}
                 totalItems={totalItems}
