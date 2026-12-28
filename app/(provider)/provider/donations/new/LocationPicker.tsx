@@ -35,14 +35,14 @@ export function LocationPicker() {
   return (
     <div className="space-y-2">
       <div className="flex justify-between items-center">
-        <label htmlFor="address" className="block text-sm font-semibold text-gray-700">
-          Pickup Address & Hub <span className="text-red-500">*</span>
+        <label htmlFor="address" className="block text-sm font-semibold text-body">
+          Pickup Address & Hub <span className="text-danger">*</span>
         </label>
         <button
           type="button"
           onClick={handleLocate}
           disabled={locating}
-          className="inline-flex items-center text-xs font-semibold text-emerald-600 hover:text-emerald-700 disabled:opacity-50"
+          className="inline-flex items-center text-xs font-semibold text-brand hover:text-brand disabled:opacity-50"
         >
           {locating ? (
             <Loader2 className="w-3.5 h-3.5 mr-1 animate-spin" />
@@ -61,7 +61,7 @@ export function LocationPicker() {
         value={address}
         onChange={(e) => setAddress(e.target.value)}
         placeholder="Building name, Street, Landmark, Area"
-        className="block w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500"
+        className="block w-full rounded-lg border border-hairline px-3 py-2 text-sm focus:border-brand focus:ring-1 focus:ring-brand"
       />
 
       {/* Hidden coordinates passed to server action */}

@@ -4,6 +4,7 @@ import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { revalidatePath } from 'next/cache'
 import { logActivity } from '@/lib/audit/activity.service'
+import { getAppUrl } from '@/lib/auth/portals'
 import { sendEmail } from '@/lib/email/nodemailer'
 import { sendNotification } from '@/lib/notifications/notification.service'
 
@@ -156,7 +157,7 @@ export async function updateVerificationStatus(
                   <p style="margin: 0; font-size: 13px; color: #166534;"><strong>Initial Account Credentials:</strong></p>
                   <p style="margin: 4px 0 0 0; font-size: 14px;">Email: <strong>${org.email}</strong></p>
                   <p style="margin: 4px 0 0 0; font-size: 14px;">Temporary Password: <strong>${initialPassword}</strong></p>
-                  <p style="margin: 6px 0 0 0; font-size: 12px; color: #4b5563;">Please sign in at <a href="${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/login">FoodBridge Login</a> and update your password.</p>
+                  <p style="margin: 6px 0 0 0; font-size: 12px; color: #4b5563;">Please sign in at <a href="${getAppUrl()}/login">FoodBridge Login</a> and update your password.</p>
                 </div>`
               : `<p>You can sign in with your verified email (${org.email}) to start claiming food matches.</p>`
           }

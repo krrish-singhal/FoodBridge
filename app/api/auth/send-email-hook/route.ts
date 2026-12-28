@@ -6,8 +6,9 @@ import { sendEmail } from '@/lib/email/nodemailer'
 export async function POST(req: NextRequest) {
   try {
     // 1. Verify a secret header to ensure this request came from your Supabase project
+    const webhookSecret = process.env.SUPABASE_WEBHOOK_SECRET
     const authHeader = req.headers.get('Authorization')
-    if (authHeader !== `Bearer ${process.env.SUPABASE_WEBHOOK_SECRET}`) {
+    if (!webhookSecret || authHeader !== `Bearer ${webhookSecret}`) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 

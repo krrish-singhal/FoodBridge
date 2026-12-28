@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { CheckCircle2, Star } from 'lucide-react'
 import { VerifyOtpForm } from './VerifyOtpForm'
 import { UploadProofForm } from './UploadProofForm'
@@ -13,6 +13,7 @@ export function ProviderPickupActions({
   ngoName,
   pickupStatus,
   hasProof,
+  existingRating = null,
 }: {
   pickupId: string
   matchId: string
@@ -20,8 +21,14 @@ export function ProviderPickupActions({
   ngoName: string
   pickupStatus: string
   hasProof: boolean
+  existingRating?: number | null
 }) {
   const [showRating, setShowRating] = useState(false)
+  const [submittedRating, setSubmittedRating] = useState<number | null>(existingRating)
+
+  useEffect(() => {
+    setSubmittedRating(existingRating)
+  }, [existingRating])
 
   if (pickupStatus === 'SCHEDULED' || pickupStatus === 'ON_THE_WAY') {
     return (
@@ -47,18 +54,31 @@ export function ProviderPickupActions({
             <span className="text-[11px] text-emerald-700 font-medium">Proof verified</span>
           )}
 
-          <button
-            onClick={() => setShowRating(true)}
-            className="inline-flex items-center px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50 text-amber-900 text-xs font-semibold hover:bg-amber-100"
-          >
-            <Star className="w-3.5 h-3.5 mr-1 text-amber-500 fill-current" />
-            Rate NGO
-          </button>
+          {submittedRating !== null ? (
+            <button
+              type="button"
+              disabled
+              className="inline-flex items-center px-3 py-1.5 rounded-lg border border-gray-200 bg-gray-100 text-gray-500 text-xs font-semibold cursor-not-allowed"
+            >
+              <Star className="w-3.5 h-3.5 mr-1 text-amber-400 fill-current" />
+              Rating Submitted ({submittedRating}★)
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setShowRating(true)}
+              className="inline-flex items-center px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50 text-amber-900 text-xs font-semibold hover:bg-amber-100 cursor-pointer"
+            >
+              <Star className="w-3.5 h-3.5 mr-1 text-amber-500 fill-current" />
+              Rate NGO
+            </button>
+          )}
         </div>
 
         <RatingModal
           isOpen={showRating}
           onClose={() => setShowRating(false)}
+          onSuccess={(score) => setSubmittedRating(score)}
           matchId={matchId}
           targetOrgId={ngoOrgId}
           targetOrgName={ngoName}

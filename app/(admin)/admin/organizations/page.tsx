@@ -1,7 +1,8 @@
 import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { redirect } from 'next/navigation'
-import { Building2, Search } from 'lucide-react'
+import { Building2, Search, X } from 'lucide-react'
+import Link from 'next/link'
 import { format } from 'date-fns'
 import { AutoSubmitSelect } from '@/components/AutoSubmitSelect'
 import { DataTablePagination } from '@/components/DataTablePagination'
@@ -78,43 +79,55 @@ export default async function AdminOrganizationsPage(
         </div>
       </div>
 
-      <div className="bg-white p-4 shadow sm:rounded-lg flex flex-col sm:flex-row gap-4 items-center justify-between">
-        <form className="flex-1 w-full sm:max-w-xs relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
-          <input 
-            type="text" 
-            name="query" 
-            defaultValue={query} 
-            placeholder="Search organizations..." 
-            className="pl-9 w-full rounded-md border-gray-300 shadow-sm focus:border-green-500 focus:ring-green-500 sm:text-sm"
-          />
+      <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-xs flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
+        <form method="GET" className="flex flex-1 items-center gap-2 w-full lg:max-w-md">
+          <div className="relative flex-1">
+            <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+            <input
+              type="text"
+              name="query"
+              defaultValue={query}
+              placeholder="Search organizations by name or city..."
+              className="h-10 w-full rounded-lg border border-gray-200 bg-gray-50/70 pl-9 pr-3 text-sm text-gray-900 placeholder:text-gray-400 focus:bg-white focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition-all"
+            />
+          </div>
           {typeFilter && <input type="hidden" name="type" value={typeFilter} />}
           {statusFilter && <input type="hidden" name="status" value={statusFilter} />}
+          <button
+            type="submit"
+            className="h-10 px-4 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium transition-colors shrink-0 cursor-pointer"
+          >
+            Search
+          </button>
         </form>
-        <div className="flex gap-2 w-full sm:w-auto">
-          <form className="flex items-center gap-2">
+
+        <div className="flex flex-wrap items-center gap-2.5 w-full lg:w-auto justify-end">
+          <form method="GET" className="flex items-center">
             {query && <input type="hidden" name="query" value={query} />}
             {statusFilter && <input type="hidden" name="status" value={statusFilter} />}
             <AutoSubmitSelect
               name="type"
               defaultValue={typeFilter}
-              className="rounded-md border-gray-300 shadow-sm focus:border-green-500 focus:ring-green-500 sm:text-sm"
+              className="h-10 rounded-lg border border-gray-200 bg-white px-3 pr-8 text-sm font-medium text-gray-700 hover:border-gray-300 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 cursor-pointer"
             >
               <option value="">All Types</option>
               <option value="RESTAURANT">Restaurant</option>
               <option value="HOTEL">Hotel</option>
               <option value="EVENT_ORGANIZER">Event Organizer</option>
               <option value="CATERER">Caterer</option>
+              <option value="SUPERMARKET">Supermarket</option>
               <option value="NGO">NGO</option>
+              <option value="OTHER">Other</option>
             </AutoSubmitSelect>
           </form>
-          <form className="flex items-center gap-2">
+
+          <form method="GET" className="flex items-center">
             {query && <input type="hidden" name="query" value={query} />}
             {typeFilter && <input type="hidden" name="type" value={typeFilter} />}
             <AutoSubmitSelect
               name="status"
               defaultValue={statusFilter}
-              className="rounded-md border-gray-300 shadow-sm focus:border-green-500 focus:ring-green-500 sm:text-sm"
+              className="h-10 rounded-lg border border-gray-200 bg-white px-3 pr-8 text-sm font-medium text-gray-700 hover:border-gray-300 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 cursor-pointer"
             >
               <option value="">All Statuses</option>
               <option value="PENDING">Pending</option>
@@ -123,6 +136,16 @@ export default async function AdminOrganizationsPage(
               <option value="REJECTED">Rejected</option>
             </AutoSubmitSelect>
           </form>
+
+          {(query || typeFilter || statusFilter) && (
+            <Link
+              href="/admin/organizations"
+              className="inline-flex items-center gap-1 h-10 px-3 rounded-lg border border-gray-200 bg-gray-50 hover:bg-gray-100 text-xs font-semibold text-gray-600 transition-colors"
+            >
+              <X className="h-3.5 w-3.5" />
+              Clear
+            </Link>
+          )}
         </div>
       </div>
 

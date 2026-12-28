@@ -5,28 +5,29 @@ export const generateFoodBridgeEmail = (title: string, message: string, ctaText?
   <style>
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background-color: #f8fafc;
+      background-color: #F7F6F2;
       margin: 0;
       padding: 0;
-      color: #0f172a;
+      color: #141916;
     }
     .container {
       max-width: 600px;
       margin: 40px auto;
-      background: #ffffff;
-      border-radius: 12px;
+      background: #FFFFFF;
+      border: 1px solid #E3E0D8;
+      border-radius: 8px;
       overflow: hidden;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
     }
     .header {
-      background-color: #166534; /* Green 800 */
-      padding: 24px;
-      text-align: center;
+      background-color: #FFFFFF;
+      border-bottom: 1px solid #E3E0D8;
+      padding: 20px 24px;
     }
     .header h1 {
-      color: #ffffff;
+      color: #183D2D;
       margin: 0;
       font-size: 24px;
+      font-weight: 600;
     }
     .content {
       padding: 32px 24px;
@@ -35,12 +36,13 @@ export const generateFoodBridgeEmail = (title: string, message: string, ctaText?
       font-size: 20px;
       font-weight: 600;
       margin-top: 0;
-      color: #166534; /* Green 800 */
+      color: #141916;
+      font-family: Georgia, 'Times New Roman', serif;
     }
     .message {
       font-size: 16px;
-      line-height: 1.5;
-      color: #334155;
+      line-height: 1.6;
+      color: #4E5651;
       margin-bottom: 24px;
     }
     .cta-container {
@@ -48,8 +50,8 @@ export const generateFoodBridgeEmail = (title: string, message: string, ctaText?
       margin-top: 32px;
     }
     .cta-button {
-      background-color: #eab308; /* Yellow 500 */
-      color: #166534; /* Green 800 */
+      background-color: #183D2D;
+      color: #FFFFFF;
       font-weight: 600;
       text-decoration: none;
       padding: 12px 24px;
@@ -57,11 +59,12 @@ export const generateFoodBridgeEmail = (title: string, message: string, ctaText?
       display: inline-block;
     }
     .footer {
-      background-color: #f1f5f9;
+      background-color: #F7F6F2;
+      border-top: 1px solid #E3E0D8;
       padding: 16px 24px;
       text-align: center;
       font-size: 12px;
-      color: #64748b;
+      color: #5F6762;
     }
   </style>
 </head>

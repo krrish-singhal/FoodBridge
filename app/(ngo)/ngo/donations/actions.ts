@@ -27,6 +27,14 @@ export async function acceptMatch(matchId: string) {
     return { error: 'Failed to accept match. It may have expired.' }
   }
 
+  // Expire any other competing PENDING matches for this donation
+  await adminClient
+    .from('matches')
+    .update({ status: 'EXPIRED', updated_at: new Date().toISOString() })
+    .eq('donation_id', match.donation_id)
+    .eq('status', 'PENDING')
+    .neq('id', matchId)
+
   // Update donation status to MATCHED (it should already be matched, but just in case) or we keep it MATCHED.
   // Actually, wait, when matched, the donation status was MATCHED. 
   // Now we need to create a PICKUP. The next step in the flow is scheduling the pickup.

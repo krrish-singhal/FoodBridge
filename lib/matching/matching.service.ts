@@ -7,7 +7,7 @@ type DonationRow = Database['public']['Tables']['donations']['Row']
 type OrganizationRow = Database['public']['Tables']['organizations']['Row']
 
 /**
- * Parses WKT geography POINT(longitude latitude) or string coordinates.
+ * Parses WKT geography POINT(longitude latitude) or PostGIS EWKB hex into { lat, lng }.
  */
 export function parsePoint(pointStr: string | null): { lat: number; lng: number } | null {
   if (!pointStr) return null
@@ -15,7 +15,26 @@ export function parsePoint(pointStr: string | null): { lat: number; lng: number 
   if (match) {
     const lng = parseFloat(match[1])
     const lat = parseFloat(match[2])
-    return { lat, lng }
+    if (!Number.isNaN(lat) && !Number.isNaN(lng)) return { lat, lng }
+  }
+
+  // Handle PostGIS EWKB hex (e.g. 0101000020E6100000...)
+  const hex = pointStr.trim()
+  if (/^[0-9a-fA-F]+$/.test(hex) && hex.length >= 50) {
+    try {
+      const buf = Buffer.from(hex, 'hex')
+      const littleEndian = buf[0] === 1
+      const wkbType = littleEndian ? buf.readUInt32LE(1) : buf.readUInt32BE(1)
+      const hasSrid = (wkbType & 0x20000000) !== 0
+      const offset = hasSrid ? 9 : 5
+      if (buf.length >= offset + 16) {
+        const lng = littleEndian ? buf.readDoubleLE(offset) : buf.readDoubleBE(offset)
+        const lat = littleEndian ? buf.readDoubleLE(offset + 8) : buf.readDoubleBE(offset + 8)
+        if (!Number.isNaN(lat) && !Number.isNaN(lng)) return { lat, lng }
+      }
+    } catch {
+      return null
+    }
   }
   return null
 }
@@ -81,7 +100,12 @@ export async function evaluateNgoEligibility(
   const ngoCoords = parsePoint(ngo.location)
 
   let distanceKm = 8.0 // sensible fallback in absence of valid coordinates
-  if (donationCoords && ngoCoords && !(donationCoords.lat === 0 && donationCoords.lng === 0)) {
+  if (
+    donationCoords &&
+    ngoCoords &&
+    !(donationCoords.lat === 0 && donationCoords.lng === 0) &&
+    !(ngoCoords.lat === 0 && ngoCoords.lng === 0)
+  ) {
     distanceKm = calculateHaversineDistance(
       donationCoords.lat,
       donationCoords.lng,
@@ -116,6 +140,21 @@ export async function evaluateNgoEligibility(
       score: 0,
       scoreBreakdown: { proximityScore: 0, capacityScore: 0, reliabilityScore: 0, urgencyScore: 0 },
       reason: `Cannot reach before expiry (Arrival: ${arrivalTime.toLocaleTimeString()}, Expiry: ${expiryTime.toLocaleTimeString()})`,
+    }
+  }
+
+  // 3.5 Capacity feasibility: prevent matching large surplus batches (e.g., 25 kg / 100 meals)
+  // to an NGO with significantly smaller capacity (e.g., 10 meals), avoiding food waste.
+  if (ngo.capacity_meals && ngo.capacity_meals > 0 && donation.meals_estimate) {
+    if (ngo.capacity_meals * 1.2 < donation.meals_estimate) {
+      return {
+        eligible: false,
+        distanceKm,
+        travelTimeMinutes,
+        score: 0,
+        scoreBreakdown: { proximityScore: 0, capacityScore: 0, reliabilityScore: 0, urgencyScore: 0 },
+        reason: `Insufficient NGO capacity (${ngo.capacity_meals} meals < ${donation.meals_estimate} meals)`,
+      }
     }
   }
 

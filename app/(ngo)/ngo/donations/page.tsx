@@ -1,7 +1,8 @@
 import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { redirect } from 'next/navigation'
-import { PackageSearch, Clock, ShieldCheck, Search } from 'lucide-react'
+import { PackageSearch, Clock, ShieldCheck, Phone, MessageSquare, ArrowRight } from 'lucide-react'
+import Link from 'next/link'
 import { format } from 'date-fns'
 import { MatchActions } from './MatchActions'
 import { AutoSubmitSelect } from '@/components/AutoSubmitSelect'
@@ -51,7 +52,7 @@ export default async function NgoDonationsPage(
       created_at,
       donation:donations(
         id, food_name, quantity, quantity_unit, meals_estimate, consume_before, urgency, pickup_address,
-        provider:organizations(name)
+        provider:organizations(name, contact_person, phone, email)
       )
     `, { count: 'exact' })
     .eq('ngo_id', memberData.organization_id)
@@ -128,8 +129,21 @@ export default async function NgoDonationsPage(
                       <div className="grid grid-cols-2 gap-4 text-sm text-gray-500">
                         <div>
                           <span className="font-semibold block text-gray-700">Provider:</span>
-                          {/* @ts-ignore */}
                           {d?.provider?.name}
+                          {d?.provider?.contact_person && (
+                            <span className="text-gray-500"> ({d.provider.contact_person})</span>
+                          )}
+                        </div>
+                        <div>
+                          <span className="font-semibold block text-gray-700">Contact Phone:</span>
+                          {d?.provider?.phone ? (
+                            <a href={`tel:${d.provider.phone}`} className="inline-flex items-center gap-1 text-emerald-700 font-medium hover:underline">
+                              <Phone className="w-3.5 h-3.5" />
+                              {d.provider.phone}
+                            </a>
+                          ) : (
+                            <span>{d?.provider?.email || 'Not provided'}</span>
+                          )}
                         </div>
                         <div>
                           <span className="font-semibold block text-gray-700">Quantity:</span>
@@ -153,7 +167,30 @@ export default async function NgoDonationsPage(
                       </div>
                     </div>
                     
-                    <MatchActions matchId={match.id} />
+                    {match.status === 'PENDING' ? (
+                      <MatchActions matchId={match.id} />
+                    ) : match.status === 'ACCEPTED' ? (
+                      <div className="flex flex-col sm:flex-row gap-2 shrink-0">
+                        <Link
+                          href="/ngo/messages"
+                          className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-gray-700 hover:bg-gray-50"
+                        >
+                          <MessageSquare className="w-3.5 h-3.5 text-emerald-600" />
+                          Chat
+                        </Link>
+                        <Link
+                          href="/ngo/pickups"
+                          className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-700"
+                        >
+                          Schedule Pickup
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </Link>
+                      </div>
+                    ) : (
+                      <span className="inline-flex items-center rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold text-gray-700">
+                        {match.status}
+                      </span>
+                    )}
                   </div>
                 </li>
               )

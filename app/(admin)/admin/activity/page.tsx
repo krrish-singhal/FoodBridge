@@ -12,7 +12,7 @@ import {
   UserPlus, 
   Building2, 
   Package, 
-  Sparkles, 
+  HeartHandshake,
   Truck, 
   User, 
   Cpu
@@ -81,14 +81,14 @@ function getEventVisuals(
         title: 'New User Registered',
         narrative: note || `${name} joined FoodBridge as a ${role.toLowerCase()}.`,
         icon: UserPlus,
-        iconColor: 'text-emerald-600',
-        iconBg: 'bg-emerald-50 border-emerald-200',
+        iconColor: 'text-brand',
+        iconBg: 'bg-sage border-hairline',
         badgeText: role,
         badgeStyle: role === 'NGO' 
-          ? 'bg-amber-50 text-amber-700 border-amber-200/80' 
+          ? 'bg-warning-surface text-ochre-text border-hairline/80' 
           : role === 'PROVIDER' 
-          ? 'bg-emerald-50 text-emerald-700 border-emerald-200/80' 
-          : 'bg-blue-50 text-blue-700 border-blue-200/80',
+          ? 'bg-sage text-brand border-hairline/80' 
+          : 'bg-subtle text-body border-hairline/80',
       }
     }
 
@@ -99,10 +99,10 @@ function getEventVisuals(
         title: 'Organization Verified',
         narrative: `${actorName} reviewed and approved ${orgLabel}.`,
         icon: ShieldCheck,
-        iconColor: 'text-emerald-600',
-        iconBg: 'bg-emerald-50 border-emerald-200',
+        iconColor: 'text-brand',
+        iconBg: 'bg-sage border-hairline',
         badgeText: 'Verified & Active',
-        badgeStyle: 'bg-emerald-50 text-emerald-700 border-emerald-200/80',
+        badgeStyle: 'bg-sage text-brand border-hairline/80',
       }
     }
 
@@ -112,10 +112,10 @@ function getEventVisuals(
         title: 'Verification Declined',
         narrative: `${actorName} declined registration for ${orgLabel}.`,
         icon: ShieldAlert,
-        iconColor: 'text-rose-600',
-        iconBg: 'bg-rose-50 border-rose-200',
+        iconColor: 'text-danger',
+        iconBg: 'bg-danger-surface border-danger',
         badgeText: 'Declined',
-        badgeStyle: 'bg-rose-50 text-rose-700 border-rose-200/80',
+        badgeStyle: 'bg-danger-surface text-danger border-danger/80',
       }
     }
 
@@ -125,10 +125,10 @@ function getEventVisuals(
         title: 'Food Donation Listed',
         narrative: `${actorName} listed a new donation: "${food}".`,
         icon: Package,
-        iconColor: 'text-teal-600',
-        iconBg: 'bg-teal-50 border-teal-200',
+        iconColor: 'text-brand',
+        iconBg: 'bg-sage border-hairline',
         badgeText: 'Available',
-        badgeStyle: 'bg-teal-50 text-teal-700 border-teal-200/80',
+        badgeStyle: 'bg-sage text-brand border-hairline/80',
       }
     }
 
@@ -138,10 +138,10 @@ function getEventVisuals(
         title: 'Donation Updated',
         narrative: `${actorName} modified donation details for "${food}".`,
         icon: Package,
-        iconColor: 'text-sky-600',
-        iconBg: 'bg-sky-50 border-sky-200',
+        iconColor: 'text-body',
+        iconBg: 'bg-subtle border-hairline',
         badgeText: 'Modified',
-        badgeStyle: 'bg-sky-50 text-sky-700 border-sky-200/80',
+        badgeStyle: 'bg-subtle text-body border-hairline/80',
       }
     }
 
@@ -149,11 +149,11 @@ function getEventVisuals(
       return {
         title: 'Automated Match Found',
         narrative: 'Platform algorithm matched available surplus food with a nearby NGO.',
-        icon: Sparkles,
-        iconColor: 'text-purple-600',
-        iconBg: 'bg-purple-50 border-purple-200',
+        icon: HeartHandshake,
+        iconColor: 'text-body',
+        iconBg: 'bg-subtle border-hairline',
         badgeText: 'Matched',
-        badgeStyle: 'bg-purple-50 text-purple-700 border-purple-200/80',
+        badgeStyle: 'bg-subtle text-body border-hairline/80',
       }
     }
 
@@ -162,10 +162,10 @@ function getEventVisuals(
         title: 'Automated Match Failed',
         narrative: note || 'Automated dispatcher could not find an available recipient NGO.',
         icon: AlertTriangle,
-        iconColor: 'text-rose-600',
-        iconBg: 'bg-rose-50 border-rose-200',
+        iconColor: 'text-danger',
+        iconBg: 'bg-danger-surface border-danger',
         badgeText: 'Match Failed',
-        badgeStyle: 'bg-rose-50 text-rose-700 border-rose-200/80',
+        badgeStyle: 'bg-danger-surface text-danger border-danger/80',
       }
     }
 
@@ -174,10 +174,10 @@ function getEventVisuals(
         title: 'Match Accepted by NGO',
         narrative: `${actorName} confirmed and accepted matched food donation.`,
         icon: CheckCircle2,
-        iconColor: 'text-emerald-600',
-        iconBg: 'bg-emerald-50 border-emerald-200',
+        iconColor: 'text-brand',
+        iconBg: 'bg-sage border-hairline',
         badgeText: 'Accepted',
-        badgeStyle: 'bg-emerald-50 text-emerald-700 border-emerald-200/80',
+        badgeStyle: 'bg-sage text-brand border-hairline/80',
       }
     }
 
@@ -186,10 +186,10 @@ function getEventVisuals(
         title: 'Pickup Scheduled',
         narrative: 'Food pickup and transport coordinated with delivery agent.',
         icon: Truck,
-        iconColor: 'text-blue-600',
-        iconBg: 'bg-blue-50 border-blue-200',
+        iconColor: 'text-body',
+        iconBg: 'bg-subtle border-hairline',
         badgeText: 'Scheduled',
-        badgeStyle: 'bg-blue-50 text-blue-700 border-blue-200/80',
+        badgeStyle: 'bg-subtle text-body border-hairline/80',
       }
     }
 
@@ -198,10 +198,10 @@ function getEventVisuals(
         title: 'Food Donation Delivered',
         narrative: 'Food handover verified with secure OTP and marked delivered.',
         icon: CheckCircle2,
-        iconColor: 'text-emerald-600',
-        iconBg: 'bg-emerald-50 border-emerald-200',
+        iconColor: 'text-brand',
+        iconBg: 'bg-sage border-hairline',
         badgeText: 'Completed',
-        badgeStyle: 'bg-emerald-50 text-emerald-700 border-emerald-200/80',
+        badgeStyle: 'bg-sage text-brand border-hairline/80',
       }
     }
 
@@ -219,14 +219,14 @@ function getEventVisuals(
         title: humanTitle,
         narrative: note || `${actorName} recorded activity on ${log.entity_type?.toLowerCase() || 'system'}.`,
         icon: isError ? ShieldAlert : isWarn ? AlertTriangle : Activity,
-        iconColor: isError ? 'text-rose-600' : isWarn ? 'text-amber-600' : 'text-gray-600',
-        iconBg: isError ? 'bg-rose-50 border-rose-200' : isWarn ? 'bg-amber-50 border-amber-200' : 'bg-gray-50 border-gray-200',
+        iconColor: isError ? 'text-danger' : isWarn ? 'text-ochre-text' : 'text-body',
+        iconBg: isError ? 'bg-danger-surface border-danger' : isWarn ? 'bg-warning-surface border-hairline' : 'bg-canvas border-hairline',
         badgeText: humanTitle,
         badgeStyle: isError 
-          ? 'bg-rose-50 text-rose-700 border-rose-200/80' 
+          ? 'bg-danger-surface text-danger border-danger/80' 
           : isWarn 
-          ? 'bg-amber-50 text-amber-700 border-amber-200/80' 
-          : 'bg-gray-50 text-gray-700 border-gray-200/80',
+          ? 'bg-warning-surface text-ochre-text border-hairline/80' 
+          : 'bg-canvas text-body border-hairline/80',
       }
     }
   }
@@ -307,29 +307,29 @@ export default async function AdminActivityPage(
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-2xl font-semibold text-gray-900 tracking-tight">System Activity</h1>
-          <p className="text-sm text-gray-500 mt-1">
+          <h1 className="text-2xl font-semibold text-ink tracking-tight">System Activity</h1>
+          <p className="text-sm text-muted-ink mt-1">
             Real-time, human-readable audit trail of administrative actions, user events, and operations.
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
-            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-medium bg-sage text-brand border border-hairline">
+            <span className="h-2 w-2 rounded-full bg-brand " />
             Live Event Stream
           </span>
         </div>
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-white p-4 shadow-sm border border-gray-200/80 rounded-xl flex flex-col sm:flex-row gap-4 items-center justify-between">
+      <div className="bg-surface p-4 shadow-none border border-hairline/80 rounded-lg flex flex-col sm:flex-row gap-4 items-center justify-between">
         <form className="flex-1 w-full sm:max-w-md relative">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-ink" />
           <input 
             type="text" 
             name="query" 
             defaultValue={query} 
             placeholder="Search by event, actor, or description..." 
-            className="pl-10 w-full rounded-lg border-gray-300 shadow-sm focus:border-green-600 focus:ring-green-600 sm:text-sm py-2"
+            className="pl-10 w-full rounded-lg border-control shadow-none focus:border-brand focus:ring-brand sm:text-sm py-2"
           />
           {severityFilter && <input type="hidden" name="severity" value={severityFilter} />}
         </form>
@@ -339,7 +339,7 @@ export default async function AdminActivityPage(
             <AutoSubmitSelect
               name="severity"
               defaultValue={severityFilter}
-              className="w-full sm:w-auto rounded-lg border-gray-300 shadow-sm focus:border-green-600 focus:ring-green-600 sm:text-sm py-2 px-3 bg-white"
+              className="w-full sm:w-auto rounded-lg border-control shadow-none focus:border-brand focus:ring-brand sm:text-sm py-2 px-3 bg-surface"
             >
               <option value="">All Severities</option>
               <option value="INFO">Info (Normal)</option>
@@ -352,16 +352,16 @@ export default async function AdminActivityPage(
       </div>
 
       {/* Activity Timeline List */}
-      <div className="bg-white shadow-sm border border-gray-200/80 rounded-xl overflow-hidden">
+      <div className="bg-surface shadow-none border border-hairline/80 rounded-lg overflow-hidden">
         {error ? (
-          <div className="p-8 text-center text-red-500 text-sm">Failed to load activity logs.</div>
+          <div className="p-8 text-center text-danger text-sm">Failed to load activity logs.</div>
         ) : !logs || logs.length === 0 ? (
           <div className="p-16 text-center">
-            <div className="mx-auto w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center text-gray-400 mb-3">
+            <div className="mx-auto w-12 h-12 rounded-md bg-subtle flex items-center justify-center text-muted-ink mb-3">
               <Activity className="h-6 w-6" />
             </div>
-            <h3 className="text-sm font-semibold text-gray-900">No activity logged</h3>
-            <p className="mt-1 text-sm text-gray-500">Events and administrative actions will appear here as they occur.</p>
+            <h3 className="text-sm font-semibold text-ink">No activity logged</h3>
+            <p className="mt-1 text-sm text-muted-ink">Events and administrative actions will appear here as they occur.</p>
           </div>
         ) : (
           <div className="flex flex-col">
@@ -384,12 +384,12 @@ export default async function AdminActivityPage(
                 )
 
                 return (
-                  <li key={log.id} className="p-5 sm:px-6 hover:bg-gray-50/70 transition-colors">
+                  <li key={log.id} className="p-5 sm:px-6 hover:bg-canvas/70 transition-colors">
                     <div className="flex items-start justify-between gap-4">
                       {/* Left: Icon & Core Details */}
                       <div className="flex items-start gap-4 flex-1 min-w-0">
                         {/* Event Icon */}
-                        <div className={`flex-shrink-0 w-10 h-10 rounded-xl border flex items-center justify-center ${visuals.iconBg}`}>
+                        <div className={`flex-shrink-0 w-10 h-10 rounded-lg border flex items-center justify-center ${visuals.iconBg}`}>
                           <IconComponent className={`h-5 w-5 ${visuals.iconColor}`} />
                         </div>
 
@@ -397,7 +397,7 @@ export default async function AdminActivityPage(
                         <div className="flex-1 min-w-0">
                           {/* Title + Badges */}
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="text-sm font-semibold text-gray-900">
+                            <span className="text-sm font-semibold text-ink">
                               {visuals.title}
                             </span>
                             <span className={`inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium border ${visuals.badgeStyle}`}>
@@ -406,8 +406,8 @@ export default async function AdminActivityPage(
                             {log.metadata?.severity && log.metadata?.severity !== 'INFO' && (
                               <span className={`inline-flex items-center rounded-md px-2 py-0.5 text-xs font-semibold ${
                                 log.metadata.severity === 'CRITICAL' || log.metadata.severity === 'ERROR'
-                                  ? 'bg-rose-100 text-rose-800'
-                                  : 'bg-amber-100 text-amber-800'
+                                  ? 'bg-danger-surface text-danger'
+                                  : 'bg-warning-surface text-ochre-text'
                               }`}>
                                 {log.metadata.severity}
                               </span>
@@ -415,22 +415,22 @@ export default async function AdminActivityPage(
                           </div>
 
                           {/* Readable Narrative */}
-                          <p className="text-sm text-gray-600 mt-1 leading-relaxed">
+                          <p className="text-sm text-body mt-1 leading-relaxed">
                             {visuals.narrative}
                           </p>
 
                           {/* Actor & Target Context Chips */}
-                          <div className="flex flex-wrap items-center gap-2 text-xs text-gray-500 mt-2.5">
+                          <div className="flex flex-wrap items-center gap-2 text-xs text-muted-ink mt-2.5">
                             {/* Actor Pill */}
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-gray-100/80 text-gray-700 font-medium">
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-subtle/80 text-body font-medium">
                               {actorRole === 'SYSTEM' ? (
-                                <Cpu className="h-3.5 w-3.5 text-purple-600" />
+                                <Cpu className="h-3.5 w-3.5 text-body" />
                               ) : (
-                                <User className="h-3.5 w-3.5 text-gray-500" />
+                                <User className="h-3.5 w-3.5 text-muted-ink" />
                               )}
                               <span>{actorName}</span>
                               {actorRole !== 'SYSTEM' && (
-                                <span className="text-[10px] text-gray-400 font-normal uppercase tracking-wider">
+                                <span className="text-[10px] text-muted-ink font-normal uppercase tracking-wider">
                                   ({actorRole})
                                 </span>
                               )}
@@ -444,16 +444,16 @@ export default async function AdminActivityPage(
                               (log.entity_type !== 'SYSTEM' && log.entity_id && log.entity_id !== log.actor_id)
                             ) && (
                               <>
-                                <ArrowRight className="h-3 w-3 text-gray-400" />
-                                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-gray-100/80 text-gray-700 font-medium">
+                                <ArrowRight className="h-3 w-3 text-muted-ink" />
+                                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-subtle/80 text-body font-medium">
                                   {log.entity_type === 'ORGANIZATION' ? (
-                                    <Building2 className="h-3.5 w-3.5 text-amber-600" />
+                                    <Building2 className="h-3.5 w-3.5 text-ochre-text" />
                                   ) : log.entity_type === 'USER' ? (
-                                    <User className="h-3.5 w-3.5 text-blue-600" />
+                                    <User className="h-3.5 w-3.5 text-body" />
                                   ) : log.entity_type === 'DONATION' ? (
-                                    <Package className="h-3.5 w-3.5 text-teal-600" />
+                                    <Package className="h-3.5 w-3.5 text-brand" />
                                   ) : (
-                                    <Activity className="h-3.5 w-3.5 text-gray-500" />
+                                    <Activity className="h-3.5 w-3.5 text-muted-ink" />
                                   )}
                                   <span>
                                     {targetOrg
@@ -477,10 +477,10 @@ export default async function AdminActivityPage(
                                 return (
                                   <span 
                                     key={key} 
-                                    className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-md bg-emerald-50/70 border border-emerald-200/70 text-emerald-950 font-medium"
+                                    className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-md bg-sage/70 border border-hairline/70 text-brand font-medium"
                                   >
-                                    <span className="text-gray-500 font-normal">{displayKey}:</span>
-                                    <span className="font-mono text-emerald-800 font-semibold tracking-wide">{displayVal}</span>
+                                    <span className="text-muted-ink font-normal">{displayKey}:</span>
+                                    <span className="font-mono text-brand font-semibold tracking-wide">{displayVal}</span>
                                   </span>
                                 )
                               })}
@@ -490,14 +490,14 @@ export default async function AdminActivityPage(
                       </div>
 
                       {/* Right: Timestamp */}
-                      <div className="flex-shrink-0 flex flex-col items-end text-xs text-gray-500 pt-0.5">
-                        <span className="font-medium text-gray-700">
+                      <div className="flex-shrink-0 flex flex-col items-end text-xs text-muted-ink pt-0.5">
+                        <span className="font-medium text-body">
                           {format(logDate, 'MMM d, yyyy')}
                         </span>
-                        <span className="text-gray-400 mt-0.5">
+                        <span className="text-muted-ink mt-0.5">
                           {format(logDate, 'h:mm a')}
                         </span>
-                        <span className="text-[11px] text-gray-400 mt-1">
+                        <span className="text-[11px] text-muted-ink mt-1">
                           {formatDistanceToNow(logDate, { addSuffix: true })}
                         </span>
                       </div>
@@ -508,7 +508,7 @@ export default async function AdminActivityPage(
             </ul>
 
             {/* Pagination */}
-            <div className="border-t border-gray-200/80 px-4 py-3 bg-gray-50/50">
+            <div className="border-t border-hairline/80 px-4 py-3 bg-canvas/50">
               <DataTablePagination
                 pageCount={pageCount}
                 totalItems={totalItems}

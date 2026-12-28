@@ -352,7 +352,7 @@ export interface Database {
           user_id: string
           type: string
           title: string
-          message: string
+          body: string
           is_read: boolean
           created_at: string
         }
@@ -361,7 +361,7 @@ export interface Database {
           user_id: string
           type: string
           title: string
-          message: string
+          body: string
           is_read?: boolean
           created_at?: string
         }
@@ -370,7 +370,7 @@ export interface Database {
           user_id?: string
           type?: string
           title?: string
-          message?: string
+          body?: string
           is_read?: boolean
           created_at?: string
         }

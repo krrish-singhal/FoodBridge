@@ -1,20 +1,35 @@
 'use server'
 
 import { revalidatePath } from 'next/cache'
-import { redirect } from 'next/navigation'
-import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { getCurrentUser, getUserOrganizations } from '@/lib/auth/getUser'
-import { triggerMatchingEngine } from '@/lib/matching/matching.service'
+import { triggerMatchingEngine, parsePoint } from '@/lib/matching/matching.service'
 import { logActivity } from '@/lib/audit/activity.service'
 
-export async function createDonation(formData: FormData) {
+function parseLocalDateTime(value: string, tzOffsetMinutesRaw: FormDataEntryValue | null): Date {
+  const trimmed = (value || '').trim()
+  if (/[zZ]|[+-]\d{2}:?\d{2}$/.test(trimmed)) {
+    return new Date(trimmed)
+  }
+  const match = trimmed.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/)
+  if (!match) return new Date(trimmed)
+
+  const [, y, m, d, hh, mm] = match
+  const utcMs = Date.UTC(Number(y), Number(m) - 1, Number(d), Number(hh), Number(mm))
+  const tzOffsetMinutes = Number(tzOffsetMinutesRaw)
+  if (!Number.isNaN(tzOffsetMinutes) && tzOffsetMinutesRaw !== null && tzOffsetMinutesRaw !== '') {
+    return new Date(utcMs + tzOffsetMinutes * 60 * 1000)
+  }
+  return new Date(trimmed)
+}
+
+export async function createDonation(formData: FormData): Promise<{ error?: string; success?: boolean; redirectTo?: string }> {
   const auth = await getCurrentUser()
-  if (!auth) throw new Error('UNAUTHORIZED')
+  if (!auth) return { error: 'Please sign in first.' }
 
   // Get user's organization
   const orgs = await getUserOrganizations(auth.user.id)
-  if (orgs.length === 0) throw new Error('No organization found')
+  if (orgs.length === 0) return { error: 'No organization found for your account.' }
   const providerOrg = orgs[0]
   const providerId = providerOrg.id
 
@@ -23,19 +38,23 @@ export async function createDonation(formData: FormData) {
   const categoryId = formData.get('categoryId') as string
   const quantity = parseFloat(formData.get('quantity') as string)
   if (isNaN(quantity) || quantity <= 0) {
-    throw new Error('Quantity must be a positive number.')
+    return { error: 'Quantity must be a positive number.' }
   }
   const quantityUnit = (formData.get('quantityUnit') as string)?.trim() || 'kg'
   const mealsEstimate = parseInt(formData.get('mealsEstimate') as string, 10)
   if (isNaN(mealsEstimate) || mealsEstimate <= 0) {
-    throw new Error('Meals estimate must be greater than zero.')
+    return { error: 'Meals estimate must be greater than zero.' }
   }
   const foodType = formData.get('foodType') as string
 
   const preparedAtStr = formData.get('preparedAt') as string
   const consumeBeforeStr = formData.get('consumeBefore') as string
+  const tzOffsetMinutesRaw = formData.get('tzOffsetMinutes')
   const address = (formData.get('address') as string)?.trim()
-  const coordinates = (formData.get('coordinates') as string)?.trim() || providerOrg.location || 'POINT(77.2090 28.6139)'
+  const rawCoords = (formData.get('coordinates') as string)?.trim()
+  const orgCoords = parsePoint(providerOrg.location)
+  const hasValidOrgCoords = orgCoords && !(orgCoords.lat === 0 && orgCoords.lng === 0)
+  const coordinates = rawCoords || (hasValidOrgCoords ? providerOrg.location : 'POINT(77.4970 28.7530)')
   const description = (formData.get('description') as string)?.trim()
 
   // Safety checklist validation
@@ -44,19 +63,22 @@ export async function createDonation(formData: FormData) {
   const tempControlled = formData.get('tempControlled') === 'on'
 
   if (!properStorage || !safePackaging || !tempControlled) {
-    throw new Error('You must confirm all safety checklist items before publishing.')
+    return { error: 'You must confirm all safety checklist items before publishing.' }
   }
 
-  // Parse & validate dates
-  const preparedAt = new Date(preparedAtStr)
-  const consumeBefore = new Date(consumeBeforeStr)
+  // Parse & validate dates in user's local timezone
+  const preparedAt = parseLocalDateTime(preparedAtStr, tzOffsetMinutesRaw)
+  const consumeBefore = parseLocalDateTime(consumeBeforeStr, tzOffsetMinutesRaw)
   const now = new Date()
 
+  if (Number.isNaN(preparedAt.getTime()) || Number.isNaN(consumeBefore.getTime())) {
+    return { error: 'Please enter valid preparation and consume-before dates.' }
+  }
   if (consumeBefore <= now) {
-    throw new Error('Consume-before time must be in the future.')
+    return { error: 'Consume-before time must be in the future.' }
   }
   if (consumeBefore <= preparedAt) {
-    throw new Error('Consume-before time must be later than preparation time.')
+    return { error: 'Consume-before time must be later than preparation time.' }
   }
 
   // Calculate Urgency Level
@@ -92,7 +114,7 @@ export async function createDonation(formData: FormData) {
 
   if (donationError || !donation) {
     console.error('Error creating donation:', donationError)
-    throw new Error('Failed to create donation in database.')
+    return { error: 'Failed to create donation in database.' }
   }
 
   // Insert Safety Checklist
@@ -151,5 +173,5 @@ export async function createDonation(formData: FormData) {
   revalidatePath('/ngo/donations')
   revalidatePath('/ngo/dashboard')
 
-  redirect(`/provider/donations/${donation.id}`)
+  return { success: true, redirectTo: `/provider/donations/${donation.id}` }
 }

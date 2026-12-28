@@ -3,6 +3,7 @@
 import { createAdminClient } from '@/lib/supabase/admin'
 import { sendEmail } from '@/lib/email/nodemailer'
 import { logActivity } from '@/lib/audit/activity.service'
+import { getAppUrl } from '@/lib/auth/portals'
 
 /**
  * Initiates application-controlled password reset email via Nodemailer and Supabase Auth recovery token (Section 9).
@@ -15,7 +16,7 @@ export async function requestPasswordReset(formData: FormData) {
   }
 
   const adminClient = createAdminClient()
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'
+  const appUrl = getAppUrl()
 
   try {
     // Generate recovery link using Supabase Admin API

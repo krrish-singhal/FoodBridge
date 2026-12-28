@@ -3,7 +3,6 @@ import { createAdminClient } from '@/lib/supabase/admin'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { CheckCircle2, MapPin, Truck, AlertCircle } from 'lucide-react'
-import { format } from 'date-fns'
 
 export default async function NgoDashboard() {
   const supabase = await createClient()
@@ -12,7 +11,6 @@ export default async function NgoDashboard() {
     redirect('/login')
   }
 
-  const { createAdminClient } = await import('@/lib/supabase/admin')
   const adminClient = createAdminClient()
   const { data: memberData } = await adminClient
     .from('organization_members')
@@ -30,21 +28,23 @@ export default async function NgoDashboard() {
 
   // Fetch real metrics
   const { count: pendingMatchesCount } = await adminClient.from('matches').select('*', { count: 'exact', head: true }).eq('ngo_id', memberData.organization_id).eq('status', 'PENDING')
+  const { count: acceptedMatchesCount } = await adminClient.from('matches').select('*', { count: 'exact', head: true }).eq('ngo_id', memberData.organization_id).eq('status', 'ACCEPTED')
   const { count: upcomingPickupsCount } = await adminClient.from('pickups').select('*, match:matches!inner(ngo_id)', { count: 'exact', head: true }).eq('match.ngo_id', memberData.organization_id).in('status', ['SCHEDULED', 'CONFIRMED', 'ON_THE_WAY'])
   
-  // Recent Matches
+  // Recent Matches (Pending or Accepted)
   const { data: recentMatches } = await adminClient
     .from('matches')
     .select(`
       id,
+      status,
       score,
       created_at,
       donation:donations(food_name, quantity, quantity_unit)
     `)
     .eq('ngo_id', memberData.organization_id)
-    .eq('status', 'PENDING')
+    .in('status', ['PENDING', 'ACCEPTED'])
     .order('created_at', { ascending: false })
-    .limit(3) as any
+    .limit(5) as any
 
   const { data: orgData } = await adminClient.from('organizations').select('verification_status').eq('id', memberData.organization_id).single()
 
@@ -68,8 +68,9 @@ export default async function NgoDashboard() {
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
         <div className="overflow-hidden rounded-lg bg-card border border-border shadow-sm">
           <div className="p-5">
-            <dt className="truncate text-sm font-medium text-muted-foreground">Available Matches</dt>
-            <dd className="mt-1 text-3xl font-semibold tracking-tight text-foreground">{pendingMatchesCount || 0}</dd>
+            <dt className="truncate text-sm font-medium text-muted-foreground">Active Matches</dt>
+            <dd className="mt-1 text-3xl font-semibold tracking-tight text-foreground">{(pendingMatchesCount || 0) + (acceptedMatchesCount || 0)}</dd>
+            <p className="mt-1 text-xs text-muted-foreground">{pendingMatchesCount || 0} pending • {acceptedMatchesCount || 0} accepted</p>
           </div>
         </div>
         <div className="overflow-hidden rounded-lg bg-card border border-border shadow-sm">
@@ -110,12 +111,23 @@ export default async function NgoDashboard() {
             ) : (
               <ul className="divide-y divide-gray-200">
                 {recentMatches.map((m: any) => (
-                  <li key={m.id} className="p-4 hover:bg-gray-50 flex justify-between items-center">
+                  <li key={m.id} className="p-4 hover:bg-gray-50 flex justify-between items-center gap-3">
                     <div>
-                      {/* @ts-ignore */}
                       <p className="text-sm font-medium text-gray-900">{m.donation?.food_name}</p>
-                      {/* @ts-ignore */}
                       <p className="text-xs text-gray-500">{m.donation?.quantity} {m.donation?.quantity_unit} • Score {m.score}%</p>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                        m.status === 'ACCEPTED' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-800'
+                      }`}>
+                        {m.status}
+                      </span>
+                      <Link
+                        href={m.status === 'ACCEPTED' ? '/ngo/pickups' : '/ngo/donations'}
+                        className="text-xs font-semibold text-emerald-700 hover:underline"
+                      >
+                        {m.status === 'ACCEPTED' ? 'Schedule Pickup' : 'Review'}
+                      </Link>
                     </div>
                   </li>
                 ))}
