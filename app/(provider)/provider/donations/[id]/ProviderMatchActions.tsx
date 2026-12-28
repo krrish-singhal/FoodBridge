@@ -53,14 +53,14 @@ export function ProviderMatchActions({
   if (matchStatus === 'ACCEPTED') {
     return (
       <div className="flex items-center space-x-3">
-        <span className="inline-flex items-center rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">
+        <span className="inline-flex items-center rounded-md bg-sage px-3 py-1 text-xs font-bold text-brand">
           <Check className="w-3.5 h-3.5 mr-1" /> Accepted Match
         </span>
         <Link
           href="/provider/messages"
-          className="inline-flex items-center rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-gray-700 shadow-xs hover:bg-gray-50"
+          className="inline-flex items-center rounded-lg border border-hairline bg-surface px-3 py-1.5 text-xs font-semibold text-body shadow-none hover:bg-canvas"
         >
-          <MessageSquare className="w-3.5 h-3.5 mr-1 text-gray-500" /> Message NGO
+          <MessageSquare className="w-3.5 h-3.5 mr-1 text-muted-ink" /> Message NGO
         </Link>
       </div>
     )
@@ -68,7 +68,7 @@ export function ProviderMatchActions({
 
   if (matchStatus === 'REJECTED') {
     return (
-      <span className="inline-flex items-center rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-500">
+      <span className="inline-flex items-center rounded-md bg-subtle px-2.5 py-0.5 text-xs font-medium text-muted-ink">
         Declined
       </span>
     )
@@ -79,7 +79,7 @@ export function ProviderMatchActions({
       <button
         onClick={handleAccept}
         disabled={loading !== false}
-        className="inline-flex items-center rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-emerald-700 disabled:opacity-50"
+        className="inline-flex items-center rounded-lg bg-brand px-3 py-1.5 text-xs font-semibold text-white shadow-none hover:bg-brand-hover disabled:opacity-50"
       >
         {loading === 'ACCEPT' ? <Loader2 className="w-3.5 h-3.5 mr-1 animate-spin" /> : <Check className="w-3.5 h-3.5 mr-1" />}
         Accept & Assign
@@ -87,9 +87,9 @@ export function ProviderMatchActions({
       <button
         onClick={handleDecline}
         disabled={loading !== false}
-        className="inline-flex items-center rounded-lg border border-gray-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-50"
+        className="inline-flex items-center rounded-lg border border-control bg-surface px-2.5 py-1.5 text-xs font-semibold text-body hover:bg-canvas disabled:opacity-50"
       >
-        {loading === 'DECLINE' ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <X className="w-3.5 h-3.5 text-gray-400" />}
+        {loading === 'DECLINE' ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <X className="w-3.5 h-3.5 text-muted-ink" />}
       </button>
     </div>
   )

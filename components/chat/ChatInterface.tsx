@@ -121,29 +121,29 @@ interface Message {
   }
 
   if (loading) {
-    return <div className="p-12 flex justify-center"><Loader2 className="w-8 h-8 animate-spin text-gray-400" /></div>
+    return <div className="p-12 flex justify-center"><Loader2 className="w-8 h-8 animate-spin text-muted-ink" /></div>
   }
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 flex h-[600px] overflow-hidden">
+    <div className="bg-surface rounded-lg shadow-none border border-hairline flex h-[600px] overflow-hidden">
       {/* Sidebar */}
-      <div className="w-1/3 border-r border-gray-200 bg-gray-50 flex flex-col">
-        <div className="p-4 border-b border-gray-200">
-          <h2 className="font-semibold text-gray-900">Conversations</h2>
+      <div className="w-1/3 border-r border-hairline bg-canvas flex flex-col">
+        <div className="p-4 border-b border-hairline">
+          <h2 className="font-semibold text-ink">Conversations</h2>
         </div>
         <div className="flex-1 overflow-y-auto">
           {conversations.length === 0 ? (
-            <div className="p-4 text-center text-sm text-gray-500">No active conversations.</div>
+            <div className="p-4 text-center text-sm text-muted-ink">No active conversations.</div>
           ) : (
             <ul className="divide-y divide-gray-200">
               {conversations.map(c => (
                 <li 
                   key={c.id} 
                   onClick={() => setActiveConvId(c.id)}
-                  className={`p-4 cursor-pointer hover:bg-gray-100 transition-colors ${activeConvId === c.id ? 'bg-gray-200/60' : ''}`}
+                  className={`p-4 cursor-pointer hover:bg-subtle transition-colors ${activeConvId === c.id ? 'bg-subtle/60' : ''}`}
                 >
-                  <p className="font-medium text-sm text-gray-900">{c.other_org?.name}</p>
-                  <p className="text-xs text-gray-500 mt-1 line-clamp-1">{c.food_name}</p>
+                  <p className="font-medium text-sm text-ink">{c.other_org?.name}</p>
+                  <p className="text-xs text-muted-ink mt-1 line-clamp-1">{c.food_name}</p>
                 </li>
               ))}
             </ul>
@@ -152,33 +152,33 @@ interface Message {
       </div>
 
       {/* Main Chat Area */}
-      <div className="flex-1 flex flex-col bg-white">
+      <div className="flex-1 flex flex-col bg-surface">
         {!activeConvId ? (
-          <div className="flex-1 flex flex-col items-center justify-center text-gray-400">
+          <div className="flex-1 flex flex-col items-center justify-center text-muted-ink">
             <MessageSquare className="w-12 h-12 mb-2 opacity-50" />
             <p>Select a conversation to start messaging</p>
           </div>
         ) : (
           <>
             {/* Chat Header */}
-            <div className="p-4 border-b border-gray-200 bg-white">
-              <h3 className="font-semibold text-gray-900">
+            <div className="p-4 border-b border-hairline bg-surface">
+              <h3 className="font-semibold text-ink">
                 {conversations.find(c => c.id === activeConvId)?.other_org?.name}
               </h3>
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-muted-ink">
                 Regarding: {conversations.find(c => c.id === activeConvId)?.food_name}
               </p>
             </div>
 
             {/* Messages */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-gray-50">
+            <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-canvas">
               {messages.map(m => {
                 const isMine = m.sender_org_id === organizationId
                 return (
                   <div key={m.id} className={`flex ${isMine ? 'justify-end' : 'justify-start'}`}>
-                    <div className={`max-w-[75%] rounded-lg px-4 py-2 ${isMine ? 'bg-green-600 text-white' : 'bg-white border border-gray-200 text-gray-900'}`}>
+                    <div className={`max-w-[75%] rounded-lg px-4 py-2 ${isMine ? 'bg-brand text-white' : 'bg-surface border border-hairline text-ink'}`}>
                       <p className="text-sm">{m.content}</p>
-                      <p className={`text-[10px] mt-1 text-right ${isMine ? 'text-green-200' : 'text-gray-400'}`}>
+                      <p className={`mt-1 text-right text-xs ${isMine ? 'text-white/75' : 'text-muted-ink'}`}>
                         {format(new Date(m.created_at), 'h:mm a')}
                       </p>
                     </div>
@@ -189,19 +189,19 @@ interface Message {
             </div>
 
             {/* Input Area */}
-            <form onSubmit={sendMessage} className="p-4 border-t border-gray-200 bg-white">
+            <form onSubmit={sendMessage} className="p-4 border-t border-hairline bg-surface">
               <div className="flex items-center space-x-2">
                 <input
                   type="text"
                   value={msgInput}
                   onChange={(e) => setMsgInput(e.target.value)}
                   placeholder="Type your message..."
-                  className="flex-1 rounded-full border border-gray-300 px-4 py-2 text-sm focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500"
+                  className="flex-1 rounded-md border border-control px-4 py-2 text-sm  focus:border-brand focus:ring-1 focus:ring-brand"
                 />
                 <button
                   type="submit"
                   disabled={!msgInput.trim() || sending}
-                  className="p-2 rounded-full bg-green-600 text-white hover:bg-green-700 disabled:opacity-50 transition-colors"
+                  className="p-2 rounded-md bg-brand text-white hover:bg-brand-hover disabled:opacity-50 transition-colors"
                 >
                   {sending ? <Loader2 className="w-5 h-5 animate-spin" /> : <Send className="w-5 h-5" />}
                 </button>

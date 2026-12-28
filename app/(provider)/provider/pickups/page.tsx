@@ -74,21 +74,21 @@ export default async function ProviderPickupsPage(
     <div className="max-w-7xl mx-auto space-y-8">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Food Handover & OTP Verification</h1>
-          <p className="text-sm text-gray-500 mt-1">
+          <h1 className="text-2xl font-bold text-ink">Food Handover & OTP Verification</h1>
+          <p className="text-sm text-muted-ink mt-1">
             Validate incoming NGO collection teams using their 6-digit verification code.
           </p>
         </div>
       </div>
 
-      <div className="bg-white p-4 rounded-xl border border-gray-100 shadow-sm flex flex-col sm:flex-row gap-4 items-center justify-between">
-        <h3 className="text-base font-bold text-gray-900">Handover Queue</h3>
+      <div className="bg-surface p-4 rounded-lg border border-hairline shadow-none flex flex-col sm:flex-row gap-4 items-center justify-between">
+        <h3 className="text-base font-bold text-ink">Handover Queue</h3>
         <div className="flex gap-2 w-full sm:w-auto ml-auto">
           <form className="flex items-center gap-2">
             <AutoSubmitSelect
               name="status"
               defaultValue={statusFilter}
-              className="rounded-lg border-gray-200 shadow-xs focus:border-emerald-500 focus:ring-emerald-500 text-xs py-1.5"
+              className="rounded-lg border-hairline shadow-none focus:border-brand focus:ring-brand text-xs py-1.5"
             >
               <option value="">All Statuses</option>
               <option value="SCHEDULED">Scheduled</option>
@@ -101,12 +101,12 @@ export default async function ProviderPickupsPage(
         </div>
       </div>
 
-      <div className="bg-white shadow-sm rounded-xl border border-gray-100 overflow-hidden">
+      <div className="bg-surface shadow-none rounded-lg border border-hairline overflow-hidden">
         {!pickups || pickups.length === 0 ? (
           <div className="p-12 text-center">
-            <Truck className="mx-auto h-12 w-12 text-gray-300" />
-            <h3 className="mt-2 text-sm font-semibold text-gray-900">No scheduled pickups</h3>
-            <p className="text-xs text-gray-400 mt-1">When an NGO claims your food, their pickup will appear here.</p>
+            <Truck className="mx-auto h-12 w-12 text-muted-ink" />
+            <h3 className="mt-2 text-sm font-semibold text-ink">No scheduled pickups</h3>
+            <p className="text-xs text-muted-ink mt-1">When an NGO claims your food, their pickup will appear here.</p>
           </div>
         ) : (
           <ul className="divide-y divide-gray-100">
@@ -116,31 +116,31 @@ export default async function ProviderPickupsPage(
               const hasProof = pickup.proof && pickup.proof.length > 0
 
               return (
-                <li key={pickup.id} className="p-6 hover:bg-gray-50/50 transition-colors">
+                <li key={pickup.id} className="p-6 hover:bg-canvas/50 transition-colors">
                   <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-4">
                     <div className="flex-1 space-y-1.5">
                       <div className="flex items-center space-x-2">
-                        <h4 className="text-base font-bold text-gray-900">{d?.food_name}</h4>
+                        <h4 className="text-base font-bold text-ink">{d?.food_name}</h4>
                         <span
-                          className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                          className={`inline-flex items-center rounded-md px-2.5 py-0.5 text-xs font-semibold ${
                             pickup.status === 'SCHEDULED'
-                              ? 'bg-blue-100 text-blue-800'
+                              ? 'bg-subtle text-body'
                               : ['PICKED_UP', 'DELIVERED', 'DISTRIBUTED'].includes(pickup.status)
-                              ? 'bg-emerald-100 text-emerald-800'
-                              : 'bg-gray-100 text-gray-800'
+                              ? 'bg-sage text-brand'
+                              : 'bg-subtle text-body'
                           }`}
                         >
                           {pickup.status}
                         </span>
                       </div>
 
-                      <p className="text-xs text-gray-500">
-                        NGO: <strong className="text-gray-800">{ngo?.name}</strong> • Quantity: {d?.quantity} {d?.quantity_unit} (~{d?.meals_estimate} meals)
+                      <p className="text-xs text-muted-ink">
+                        NGO: <strong className="text-body">{ngo?.name}</strong> • Quantity: {d?.quantity} {d?.quantity_unit} (~{d?.meals_estimate} meals)
                       </p>
 
-                      <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-500 pt-1">
+                      <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-ink pt-1">
                         <span className="flex items-center">
-                          <Clock className="w-3.5 h-3.5 mr-1 text-gray-400" />
+                          <Clock className="w-3.5 h-3.5 mr-1 text-muted-ink" />
                           {format(new Date(pickup.scheduled_time), 'PPp')}
                         </span>
                         <span>
@@ -166,7 +166,7 @@ export default async function ProviderPickupsPage(
         )}
 
         {pickups && pickups.length > 0 && (
-          <div className="border-t border-gray-100 px-4 py-2">
+          <div className="border-t border-hairline px-4 py-2">
             <DataTablePagination
               pageCount={pageCount}
               totalItems={totalItems}

@@ -31,14 +31,14 @@ export function DataTablePagination({
 
   return (
     <div className="flex items-center justify-between px-2 py-4">
-      <div className="flex-1 text-sm text-gray-500">
+      <div className="flex-1 text-sm text-muted-ink">
         Showing {totalItems === 0 ? 0 : (currentPage - 1) * pageSize + 1} to{' '}
         {Math.min(currentPage * pageSize, totalItems)} of {totalItems} entries
       </div>
       <div className="flex items-center space-x-2">
         <Link
           href={hasPrev ? createPageURL(currentPage - 1) : '#'}
-          className={`inline-flex items-center rounded-md border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 ${
+          className={`inline-flex items-center rounded-md border border-control bg-surface px-3 py-2 text-sm font-medium text-body hover:bg-canvas ${
             !hasPrev ? 'pointer-events-none opacity-50' : ''
           }`}
         >
@@ -46,13 +46,13 @@ export function DataTablePagination({
           Previous
         </Link>
         
-        <span className="text-sm text-gray-700">
+        <span className="text-sm text-body">
           Page {currentPage} of {Math.max(1, pageCount)}
         </span>
         
         <Link
           href={hasNext ? createPageURL(currentPage + 1) : '#'}
-          className={`inline-flex items-center rounded-md border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 ${
+          className={`inline-flex items-center rounded-md border border-control bg-surface px-3 py-2 text-sm font-medium text-body hover:bg-canvas ${
             !hasNext ? 'pointer-events-none opacity-50' : ''
           }`}
         >

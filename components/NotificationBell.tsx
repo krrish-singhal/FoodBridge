@@ -98,24 +98,24 @@ export function NotificationBell({ userId }: { userId: string }) {
     <div className="relative">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="relative p-2 text-gray-600 hover:text-green-800 transition-colors rounded-md hover:bg-green-50"
+        className="relative p-2 text-body hover:text-brand transition-colors rounded-md hover:bg-sage"
       >
         <Bell className="h-5 w-5" />
         {unreadCount > 0 && (
-          <span className="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-red-600 text-[10px] font-bold text-white">
+          <span className="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-md bg-danger text-[10px] font-bold text-white">
             {unreadCount > 99 ? '99+' : unreadCount}
           </span>
         )}
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-md border border-gray-200 bg-white shadow-lg ring-1 ring-black/5 z-50 overflow-hidden flex flex-col max-h-[500px]">
-          <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100 bg-gray-50">
-            <h3 className="text-sm font-semibold text-gray-900">Notifications</h3>
+        <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-md border border-hairline bg-surface shadow-none ring-1 ring-hairline z-50 overflow-hidden flex flex-col max-h-[500px]">
+          <div className="flex items-center justify-between px-4 py-3 border-b border-hairline bg-canvas">
+            <h3 className="text-sm font-semibold text-ink">Notifications</h3>
             {unreadCount > 0 && (
               <button
                 onClick={markAllAsRead}
-                className="text-xs font-medium text-green-700 hover:text-green-800"
+                className="text-xs font-medium text-brand hover:text-brand"
               >
                 Mark all as read
               </button>
@@ -123,7 +123,7 @@ export function NotificationBell({ userId }: { userId: string }) {
           </div>
           <div className="overflow-y-auto flex-1 p-2 space-y-1">
             {notifications.length === 0 ? (
-              <div className="px-4 py-6 text-center text-sm text-gray-500">
+              <div className="px-4 py-6 text-center text-sm text-muted-ink">
                 No notifications yet.
               </div>
             ) : (
@@ -134,24 +134,24 @@ export function NotificationBell({ userId }: { userId: string }) {
                     if (!notif.is_read) markAsRead(notif.id);
                   }}
                   className={cn(
-                    'block px-4 py-3 rounded-md transition-colors text-left w-full hover:bg-gray-50 cursor-pointer',
-                    !notif.is_read ? 'bg-green-50/50' : ''
+                    'block px-4 py-3 rounded-md transition-colors text-left w-full hover:bg-canvas cursor-pointer',
+                    !notif.is_read ? 'bg-sage/50' : ''
                   )}
                 >
                   <div className="flex justify-between items-start mb-1">
                     <p
                       className={cn(
                         'text-sm font-medium',
-                        !notif.is_read ? 'text-gray-900' : 'text-gray-700'
+                        !notif.is_read ? 'text-ink' : 'text-body'
                       )}
                     >
                       {notif.title}
                     </p>
                     {!notif.is_read && (
-                      <span className="h-2 w-2 rounded-full bg-green-600 shrink-0 mt-1.5 ml-2" />
+                      <span className="h-2 w-2 rounded-full bg-brand shrink-0 mt-1.5 ml-2" />
                     )}
                   </div>
-                  <p className="text-xs text-gray-500 leading-snug line-clamp-2">
+                  <p className="text-xs text-muted-ink leading-snug line-clamp-2">
                     {notif.message}
                   </p>
                 </div>

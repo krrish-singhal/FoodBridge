@@ -16,12 +16,12 @@ export function NgoSidebar({ userName }: { userName: string }) {
   const pathname = usePathname()
 
   return (
-    <aside className="w-full md:w-64 bg-white border-r flex flex-col">
-      <div className="h-16 flex items-center px-6 border-b">
-        <Heart className="h-6 w-6 text-green-600 fill-current mr-2" />
-        <span className="text-xl font-bold text-gray-900 tracking-tight">FoodBridge</span>
+    <aside className="w-full shrink-0 border-b border-hairline bg-surface md:w-64 md:border-b-0 md:border-r">
+      <div className="flex h-16 items-center border-b border-hairline px-6">
+        <Heart className="h-6 w-6 text-brand fill-current mr-2" />
+        <span className="text-xl font-bold text-ink tracking-tight">FoodBridge</span>
       </div>
-      <nav className="flex-1 px-4 py-4 space-y-1">
+      <nav className="flex gap-1 overflow-x-auto px-3 py-2 md:flex-col md:overflow-visible md:px-4 md:py-4">
         {navItems.map((item) => {
           const isActive = pathname.startsWith(item.href)
           const Icon = item.icon
@@ -29,15 +29,16 @@ export function NgoSidebar({ userName }: { userName: string }) {
             <Link
               key={item.href}
               href={item.href}
-              className={`flex items-center px-3 py-2 text-sm font-medium rounded-md ${
+              aria-current={isActive ? 'page' : undefined}
+              className={`flex shrink-0 items-center rounded-md px-3 py-2 text-sm font-medium ${
                 isActive
-                  ? 'text-green-700 bg-green-50'
-                  : 'text-gray-700 hover:bg-gray-100'
+                  ? 'text-brand bg-sage'
+                  : 'text-body hover:bg-subtle'
               }`}
             >
               <Icon
-                className={`mr-3 h-5 w-5 ${
-                  isActive ? 'text-green-600' : 'text-gray-500'
+                className={`mr-3 h-4 w-4 ${
+                  isActive ? 'text-brand' : 'text-muted-ink'
                 }`}
               />
               {item.label}
@@ -45,16 +46,16 @@ export function NgoSidebar({ userName }: { userName: string }) {
           )
         })}
       </nav>
-      <div className="p-4 border-t">
+      <div className="hidden border-t border-hairline p-4 md:block">
         <div className="flex items-center">
           <div className="flex-shrink-0">
-            <div className="h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-bold">
+            <div className="h-8 w-8 rounded-md bg-subtle flex items-center justify-center text-body font-bold">
               {userName?.charAt(0) || 'N'}
             </div>
           </div>
           <div className="ml-3">
-            <p className="text-sm font-medium text-gray-700">{userName}</p>
-            <p className="text-xs font-medium text-gray-500">NGO Partner</p>
+            <p className="text-sm font-medium text-body">{userName}</p>
+            <p className="text-xs font-medium text-muted-ink">NGO Partner</p>
           </div>
         </div>
       </div>

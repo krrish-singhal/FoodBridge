@@ -101,22 +101,22 @@ export default async function NgoPickupsPage(
   return (
     <div className="max-w-7xl mx-auto space-y-8">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">NGO Pickup Coordination</h1>
-        <p className="text-sm text-gray-500 mt-1">
+        <h1 className="text-2xl font-bold text-ink">NGO Pickup Coordination</h1>
+        <p className="text-sm text-muted-ink mt-1">
           Coordinate designated collection staff, view handover OTPs, and record delivery milestones.
         </p>
       </div>
 
       {needsScheduling.length > 0 && (
-        <div className="bg-white shadow-sm sm:rounded-xl overflow-hidden border border-amber-200">
-          <div className="px-5 py-4 bg-amber-50/70 border-b border-amber-100 flex items-center justify-between">
+        <div className="bg-surface shadow-none sm:rounded-lg overflow-hidden border border-hairline">
+          <div className="px-5 py-4 bg-warning-surface/70 border-b border-hairline flex items-center justify-between">
             <div>
-              <h3 className="text-sm font-bold text-amber-900">Requires Pickup Scheduling ({needsScheduling.length})</h3>
-              <p className="text-xs text-amber-700 mt-0.5">
+              <h3 className="text-sm font-bold text-ochre-text">Requires Pickup Scheduling ({needsScheduling.length})</h3>
+              <p className="text-xs text-ochre-text mt-0.5">
                 These donations have been accepted. Please assign a coordinator and planned pickup time.
               </p>
             </div>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-200 text-amber-900">
+            <span className="px-2.5 py-0.5 rounded-md text-xs font-bold bg-warning-surface text-ochre-text">
               Action Required
             </span>
           </div>
@@ -127,12 +127,12 @@ export default async function NgoPickupsPage(
                 <li key={match.id} className="p-6">
                   <div className="flex justify-between items-start">
                     <div>
-                      <h4 className="text-base font-bold text-gray-900">{d?.food_name}</h4>
-                      <p className="text-xs text-gray-500 mt-1">
-                        Donor: <strong className="text-gray-700">{d?.provider?.name}</strong> • Quantity: {d?.quantity} {d?.quantity_unit}
+                      <h4 className="text-base font-bold text-ink">{d?.food_name}</h4>
+                      <p className="text-xs text-muted-ink mt-1">
+                        Donor: <strong className="text-body">{d?.provider?.name}</strong> • Quantity: {d?.quantity} {d?.quantity_unit}
                       </p>
-                      <p className="text-xs text-gray-500 mt-1 flex items-center">
-                        <MapPin className="inline w-3.5 h-3.5 mr-1 text-gray-400" /> {d?.pickup_address}
+                      <p className="text-xs text-muted-ink mt-1 flex items-center">
+                        <MapPin className="inline w-3.5 h-3.5 mr-1 text-muted-ink" /> {d?.pickup_address}
                       </p>
                     </div>
                   </div>
@@ -145,14 +145,14 @@ export default async function NgoPickupsPage(
       )}
 
       {/* Filter and Table Header */}
-      <div className="bg-white p-4 rounded-xl border border-gray-100 shadow-sm flex flex-col sm:flex-row gap-4 items-center justify-between">
-        <h3 className="text-base font-bold text-gray-900">Active & Completed Pickups</h3>
+      <div className="bg-surface p-4 rounded-lg border border-hairline shadow-none flex flex-col sm:flex-row gap-4 items-center justify-between">
+        <h3 className="text-base font-bold text-ink">Active & Completed Pickups</h3>
         <div className="flex gap-2 w-full sm:w-auto ml-auto">
           <form className="flex items-center gap-2">
             <AutoSubmitSelect
               name="status"
               defaultValue={statusFilter}
-              className="rounded-lg border-gray-200 shadow-xs focus:border-emerald-500 focus:ring-emerald-500 text-xs py-1.5"
+              className="rounded-lg border-hairline shadow-none focus:border-brand focus:ring-brand text-xs py-1.5"
             >
               <option value="">All Statuses</option>
               <option value="SCHEDULED">Scheduled</option>
@@ -165,12 +165,12 @@ export default async function NgoPickupsPage(
         </div>
       </div>
 
-      <div className="bg-white shadow-sm rounded-xl border border-gray-100 overflow-hidden">
+      <div className="bg-surface shadow-none rounded-lg border border-hairline overflow-hidden">
         {!pickups || pickups.length === 0 ? (
           <div className="p-12 text-center">
-            <Truck className="mx-auto h-12 w-12 text-gray-300" />
-            <h3 className="mt-2 text-sm font-semibold text-gray-900">No scheduled pickups</h3>
-            <p className="text-xs text-gray-400 mt-1">Pickups will appear here after claims are accepted and scheduled.</p>
+            <Truck className="mx-auto h-12 w-12 text-muted-ink" />
+            <h3 className="mt-2 text-sm font-semibold text-ink">No scheduled pickups</h3>
+            <p className="text-xs text-muted-ink mt-1">Pickups will appear here after claims are accepted and scheduled.</p>
           </div>
         ) : (
           <ul className="divide-y divide-gray-100">
@@ -180,42 +180,42 @@ export default async function NgoPickupsPage(
               const otp = pickup.otp
 
               return (
-                <li key={pickup.id} className="p-6 hover:bg-gray-50/50 transition-colors">
+                <li key={pickup.id} className="p-6 hover:bg-canvas/50 transition-colors">
                   <div className="flex flex-col lg:flex-row lg:justify-between lg:items-center gap-4">
                     <div className="space-y-1.5 flex-1">
                       <div className="flex items-center space-x-2">
-                        <h4 className="text-base font-bold text-gray-900">{d?.food_name}</h4>
+                        <h4 className="text-base font-bold text-ink">{d?.food_name}</h4>
                         <span
-                          className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                          className={`inline-flex items-center rounded-md px-2.5 py-0.5 text-xs font-semibold ${
                             pickup.status === 'SCHEDULED'
-                              ? 'bg-blue-100 text-blue-800'
+                              ? 'bg-subtle text-body'
                               : pickup.status === 'PICKED_UP'
-                              ? 'bg-amber-100 text-amber-800'
+                              ? 'bg-warning-surface text-ochre-text'
                               : pickup.status === 'DELIVERED'
-                              ? 'bg-emerald-100 text-emerald-800'
-                              : 'bg-gray-100 text-gray-800'
+                              ? 'bg-sage text-brand'
+                              : 'bg-subtle text-body'
                           }`}
                         >
                           {pickup.status}
                         </span>
                       </div>
 
-                      <p className="text-xs text-gray-500">
-                        Donor: <strong className="text-gray-700">{provider?.name}</strong> • Quantity: {d?.quantity} {d?.quantity_unit} (~{d?.meals_estimate} meals)
+                      <p className="text-xs text-muted-ink">
+                        Donor: <strong className="text-body">{provider?.name}</strong> • Quantity: {d?.quantity} {d?.quantity_unit} (~{d?.meals_estimate} meals)
                       </p>
 
-                      <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-500 pt-1">
+                      <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-ink pt-1">
                         <span className="flex items-center">
-                          <Clock className="w-3.5 h-3.5 mr-1 text-gray-400" />
+                          <Clock className="w-3.5 h-3.5 mr-1 text-muted-ink" />
                           Planned: {format(new Date(pickup.scheduled_time), 'PPp')}
                         </span>
                         <span className="flex items-center">
-                          <MapPin className="w-3.5 h-3.5 mr-1 text-gray-400" />
+                          <MapPin className="w-3.5 h-3.5 mr-1 text-muted-ink" />
                           {d?.pickup_address}
                         </span>
                       </div>
 
-                      <div className="text-xs text-gray-600 bg-gray-50 p-2 rounded-lg inline-block mt-2">
+                      <div className="text-xs text-body bg-canvas p-2 rounded-lg inline-block mt-2">
                         <strong>Coordinator:</strong> {pickup.coordinator_name} ({pickup.coordinator_phone})
                         {pickup.vehicle_details && <span> • Vehicle: {pickup.vehicle_details}</span>}
                       </div>
@@ -240,7 +240,7 @@ export default async function NgoPickupsPage(
         )}
 
         {pickups && pickups.length > 0 && (
-          <div className="border-t border-gray-100 px-4 py-2">
+          <div className="border-t border-hairline px-4 py-2">
             <DataTablePagination
               pageCount={pageCount}
               totalItems={totalItems}

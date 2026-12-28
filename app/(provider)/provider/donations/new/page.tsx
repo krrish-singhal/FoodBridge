@@ -10,23 +10,23 @@ export default async function NewDonationPage() {
   return (
     <div className="max-w-4xl mx-auto space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold text-gray-900">Donate Surplus Food</h1>
-        <p className="mt-1 text-sm text-gray-500">Provide details about the food so we can match it with the right NGO.</p>
+        <h1 className="text-2xl font-semibold text-ink">Donate Surplus Food</h1>
+        <p className="mt-1 text-sm text-muted-ink">Provide details about the food so we can match it with the right NGO.</p>
       </div>
 
-      <form action={createDonation} className="bg-card shadow-sm border border-border rounded-lg p-6 space-y-8">
+      <form action={createDonation} className="bg-card shadow-none border border-border rounded-lg p-6 space-y-8">
         {/* Basic Details */}
         <div>
           <h3 className="text-lg font-medium leading-6 text-foreground border-b border-border pb-2">Food Details</h3>
           <div className="mt-4 grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-2">
             <div className="sm:col-span-2">
               <label htmlFor="foodName" className="block text-sm font-medium text-foreground">Food Name/Title</label>
-              <input type="text" name="foodName" id="foodName" required className="mt-1 block w-full rounded-md border-input shadow-sm focus:border-primary focus:ring-primary sm:text-sm border p-2 bg-background" placeholder="e.g. Assorted Sandwiches and Salads" />
+              <input type="text" name="foodName" id="foodName" required className="mt-1 block w-full rounded-md border-input shadow-none focus:border-primary focus:ring-primary sm:text-sm border p-2 bg-background" placeholder="e.g. Assorted Sandwiches and Salads" />
             </div>
 
             <div>
               <label htmlFor="categoryId" className="block text-sm font-medium text-foreground">Category</label>
-              <select id="categoryId" name="categoryId" required className="mt-1 block w-full rounded-md border-input shadow-sm focus:border-primary focus:ring-primary sm:text-sm border p-2 bg-background">
+              <select id="categoryId" name="categoryId" required className="mt-1 block w-full rounded-md border-input shadow-none focus:border-primary focus:ring-primary sm:text-sm border p-2 bg-background">
                 {categories?.map((cat) => (
                   <option key={cat.id} value={cat.id}>{cat.name}</option>
                 ))}
@@ -35,7 +35,7 @@ export default async function NewDonationPage() {
 
             <div>
               <label htmlFor="foodType" className="block text-sm font-medium text-foreground">Food Type</label>
-              <select id="foodType" name="foodType" required className="mt-1 block w-full rounded-md border-input shadow-sm focus:border-primary focus:ring-primary sm:text-sm border p-2 bg-background">
+              <select id="foodType" name="foodType" required className="mt-1 block w-full rounded-md border-input shadow-none focus:border-primary focus:ring-primary sm:text-sm border p-2 bg-background">
                 <option value="VEG">Vegetarian</option>
                 <option value="NON_VEG">Non-Vegetarian</option>
                 <option value="VEGAN">Vegan</option>
@@ -45,7 +45,7 @@ export default async function NewDonationPage() {
 
             <div>
               <label htmlFor="quantity" className="block text-sm font-medium text-foreground">Quantity</label>
-              <div className="mt-1 flex rounded-md shadow-sm">
+              <div className="mt-1 flex rounded-md shadow-none">
                 <input type="number" name="quantity" id="quantity" step="0.1" min="0" required className="block w-full rounded-none rounded-l-md border-input focus:border-primary focus:ring-primary sm:text-sm border p-2 bg-background" placeholder="e.g. 5" />
                 <input type="text" name="quantityUnit" required placeholder="Unit (e.g. kg, boxes)" className="inline-flex items-center rounded-r-md border border-l-0 border-input bg-muted px-3 text-muted-foreground sm:text-sm w-32" />
               </div>
@@ -53,12 +53,12 @@ export default async function NewDonationPage() {
 
             <div>
               <label htmlFor="mealsEstimate" className="block text-sm font-medium text-foreground">Meals Estimate</label>
-              <input type="number" name="mealsEstimate" id="mealsEstimate" min="0" required className="mt-1 block w-full rounded-md border-input shadow-sm focus:border-primary focus:ring-primary sm:text-sm border p-2 bg-background" placeholder="e.g. 20" />
+              <input type="number" name="mealsEstimate" id="mealsEstimate" min="0" required className="mt-1 block w-full rounded-md border-input shadow-none focus:border-primary focus:ring-primary sm:text-sm border p-2 bg-background" placeholder="e.g. 20" />
             </div>
             
             <div className="sm:col-span-2">
               <label htmlFor="description" className="block text-sm font-medium text-foreground">Description / Notes</label>
-              <textarea id="description" name="description" rows={3} className="mt-1 block w-full rounded-md border-input shadow-sm focus:border-primary focus:ring-primary sm:text-sm border p-2 bg-background"></textarea>
+              <textarea id="description" name="description" rows={3} className="mt-1 block w-full rounded-md border-input shadow-none focus:border-primary focus:ring-primary sm:text-sm border p-2 bg-background"></textarea>
             </div>
           </div>
         </div>
@@ -69,11 +69,11 @@ export default async function NewDonationPage() {
           <div className="mt-4 grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-2">
             <div>
               <label htmlFor="preparedAt" className="block text-sm font-medium text-foreground">Prepared At</label>
-              <input type="datetime-local" name="preparedAt" id="preparedAt" required className="mt-1 block w-full rounded-md border-input shadow-sm focus:border-primary focus:ring-primary sm:text-sm border p-2 bg-background" />
+              <input type="datetime-local" name="preparedAt" id="preparedAt" required className="mt-1 block w-full rounded-md border-input shadow-none focus:border-primary focus:ring-primary sm:text-sm border p-2 bg-background" />
             </div>
             <div>
               <label htmlFor="consumeBefore" className="block text-sm font-medium text-foreground">Consume Before (Expiry)</label>
-              <input type="datetime-local" name="consumeBefore" id="consumeBefore" required className="mt-1 block w-full rounded-md border-input shadow-sm focus:border-primary focus:ring-primary sm:text-sm border p-2 bg-background" />
+              <input type="datetime-local" name="consumeBefore" id="consumeBefore" required className="mt-1 block w-full rounded-md border-input shadow-none focus:border-primary focus:ring-primary sm:text-sm border p-2 bg-background" />
             </div>
             <div className="sm:col-span-2">
               <LocationPicker />
@@ -133,7 +133,7 @@ export default async function NewDonationPage() {
 
           {/* Recurring Option */}
           <div className="mt-6 pt-6 border-t border-accent/20">
-            <h3 className="block text-sm font-medium mb-4 text-gray-900">Recurring Schedule</h3>
+            <h3 className="block text-sm font-medium mb-4 text-ink">Recurring Schedule</h3>
             <div className="flex items-start">
               <div className="flex h-5 items-center">
                 <input id="isRecurring" name="isRecurring" type="checkbox" className="h-4 w-4 rounded border-input text-primary focus:ring-primary" />
@@ -145,11 +145,11 @@ export default async function NewDonationPage() {
             </div>
             
             <div className="mt-4 ml-7">
-              <label htmlFor="recurringSchedule" className="block text-sm font-medium text-gray-700">Frequency</label>
+              <label htmlFor="recurringSchedule" className="block text-sm font-medium text-body">Frequency</label>
               <select
                 id="recurringSchedule"
                 name="recurringSchedule"
-                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm h-10 px-3 border"
+                className="mt-1 block w-full rounded-md border-control shadow-none focus:border-primary focus:ring-primary sm:text-sm h-10 px-3 border"
               >
                 <option value="">Select a schedule (Optional if not recurring)</option>
                 <option value="0 10 * * *">Daily at 10:00 AM</option>
@@ -163,10 +163,10 @@ export default async function NewDonationPage() {
 
         <div className="pt-5 border-t border-border">
           <div className="flex justify-end">
-            <button type="button" className="rounded-md border border-input bg-card py-2 px-4 text-sm font-medium text-foreground shadow-sm hover:bg-muted focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+            <button type="button" className="rounded-md border border-input bg-card py-2 px-4 text-sm font-medium text-foreground shadow-none hover:bg-muted  focus:ring-2 focus:ring-primary focus:ring-offset-2">
               Cancel
             </button>
-            <button type="submit" className="ml-3 inline-flex justify-center rounded-md border border-transparent bg-primary py-2 px-4 text-sm font-medium text-primary-foreground shadow-sm hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+            <button type="submit" className="ml-3 inline-flex justify-center rounded-md border border-transparent bg-primary py-2 px-4 text-sm font-medium text-primary-foreground shadow-none hover:bg-primary/90  focus:ring-2 focus:ring-primary focus:ring-offset-2">
               Publish Donation & Match
             </button>
           </div>

@@ -145,22 +145,22 @@ export async function updateVerificationStatus(
       to: org.email,
       subject: `FoodBridge Organization Verification Approved: ${org.name}`,
       html: `
-        <div style="font-family: sans-serif; max-width: 600px; margin: auto; padding: 20px; border: 1px solid #e2e8f0; rounded: 8px;">
-          <h2 style="color: #059669;">Welcome to FoodBridge!</h2>
+        <div style="font-family: sans-serif; max-width: 600px; margin: auto; padding: 24px; border: 1px solid #E3E0D8; border-radius: 8px; background: #FFFFFF; color: #4E5651; line-height: 1.6;">
+          <h2 style="color: #183D2D;">Welcome to FoodBridge!</h2>
           <p>Dear ${org.contact_person || 'Representative'},</p>
           <p>We are delighted to inform you that your organization <strong>${org.name}</strong> has been officially <strong>verified</strong> as a partner on the FoodBridge surplus redistribution platform.</p>
           <p>Your portal account is active with the <strong>NGO</strong> role.</p>
           ${
             initialPassword
-              ? `<div style="background: #f0fdf4; padding: 12px; border-radius: 6px; border: 1px solid #bbf7d0; margin: 16px 0;">
-                  <p style="margin: 0; font-size: 13px; color: #166534;"><strong>Initial Account Credentials:</strong></p>
+              ? `<div style="background: #E6EDE8; padding: 12px; border-radius: 6px; border: 1px solid #E3E0D8; margin: 16px 0;">
+                  <p style="margin: 0; font-size: 13px; color: #183D2D;"><strong>Initial Account Credentials:</strong></p>
                   <p style="margin: 4px 0 0 0; font-size: 14px;">Email: <strong>${org.email}</strong></p>
                   <p style="margin: 4px 0 0 0; font-size: 14px;">Temporary Password: <strong>${initialPassword}</strong></p>
-                  <p style="margin: 6px 0 0 0; font-size: 12px; color: #4b5563;">Please sign in at <a href="${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/login">FoodBridge Login</a> and update your password.</p>
+                  <p style="margin: 6px 0 0 0; font-size: 12px; color: #4E5651;">Please sign in at <a href="${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/login" style="color: #183D2D;">FoodBridge Login</a> and update your password.</p>
                 </div>`
               : `<p>You can sign in with your verified email (${org.email}) to start claiming food matches.</p>`
           }
-          <p style="margin-top: 20px; font-size: 12px; color: #64748b;">FoodBridge Surplus Food Redistribution System • Automated Verification Service</p>
+          <p style="margin-top: 20px; font-size: 12px; color: #5F6762;">FoodBridge Surplus Food Redistribution System • Automated Verification Service</p>
         </div>
       `,
     }).catch(err => console.error('Error sending verification email:', err))
@@ -173,7 +173,7 @@ export async function updateVerificationStatus(
       subject: `FoodBridge Application Status: ${org.name}`,
       html: `
         <div style="font-family: sans-serif; max-width: 600px; margin: auto; padding: 20px;">
-          <h3 style="color: #b91c1c;">Application Status Update</h3>
+          <h3 style="color: #9B3A2B;">Application Status Update</h3>
           <p>Dear ${org.contact_person || 'Representative'},</p>
           <p>Thank you for your application to partner with FoodBridge. Following review of your submitted credentials for <strong>${org.name}</strong>, our administrative team was unable to verify the organization at this time.</p>
           ${rejectionReason ? `<p><strong>Reason:</strong> ${rejectionReason}</p>` : ''}

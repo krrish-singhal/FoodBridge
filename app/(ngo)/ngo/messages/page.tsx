@@ -22,8 +22,8 @@ export default async function NgoMessagesPage() {
   return (
     <div className="max-w-7xl mx-auto space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold text-gray-900">Messages</h1>
-        <p className="text-sm text-gray-500 mt-1">Coordinate directly with food providers.</p>
+        <h1 className="text-2xl font-semibold text-ink">Messages</h1>
+        <p className="text-sm text-muted-ink mt-1">Coordinate directly with food providers.</p>
       </div>
 
       <ChatInterface organizationId={memberData.organization_id} userId={user.id} />

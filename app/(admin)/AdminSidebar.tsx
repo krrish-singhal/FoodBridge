@@ -19,12 +19,12 @@ export function AdminSidebar({ userName }: { userName: string }) {
   const pathname = usePathname()
 
   return (
-    <aside className="w-full md:w-64 bg-slate-900 border-r flex flex-col text-slate-300">
-      <div className="h-16 flex items-center px-6 border-b border-slate-800">
-        <Heart className="h-6 w-6 text-green-500 fill-current mr-2" />
-        <span className="text-xl font-bold text-white tracking-tight">FoodBridge Admin</span>
+    <aside className="w-full shrink-0 border-b border-hairline bg-canvas text-body md:w-64 md:border-b-0 md:border-r">
+      <div className="flex h-16 items-center border-b border-hairline px-6">
+        <Heart className="h-6 w-6 text-brand fill-current mr-2" />
+        <span className="text-lg font-semibold text-ink tracking-tight">FoodBridge Admin</span>
       </div>
-      <nav className="flex-1 px-4 py-4 space-y-1">
+      <nav className="flex gap-1 overflow-x-auto px-3 py-2 md:flex-col md:overflow-visible md:px-4 md:py-4">
         {navItems.map((item) => {
           const isActive = pathname.startsWith(item.href)
           const Icon = item.icon
@@ -32,15 +32,16 @@ export function AdminSidebar({ userName }: { userName: string }) {
             <Link
               key={item.href}
               href={item.href}
-              className={`flex items-center px-3 py-2 text-sm font-medium rounded-md ${
+              aria-current={isActive ? 'page' : undefined}
+              className={`flex shrink-0 items-center rounded-md px-3 py-2 text-sm font-medium ${
                 isActive
-                  ? 'text-white bg-slate-800'
-                  : 'hover:bg-slate-800 hover:text-white'
+                  ? 'text-brand bg-sage'
+                  : 'text-body hover:bg-subtle hover:text-ink'
               }`}
             >
               <Icon
-                className={`mr-3 h-5 w-5 ${
-                  isActive ? 'text-white' : 'text-slate-400'
+                className={`mr-3 h-4 w-4 ${
+                  isActive ? 'text-brand' : 'text-muted-ink'
                 }`}
               />
               {item.label}
@@ -48,16 +49,16 @@ export function AdminSidebar({ userName }: { userName: string }) {
           )
         })}
       </nav>
-      <div className="p-4 border-t border-slate-800">
+      <div className="hidden border-t border-hairline p-4 md:block">
         <div className="flex items-center">
           <div className="flex-shrink-0">
-            <div className="h-8 w-8 rounded-full bg-slate-700 flex items-center justify-center text-white font-bold">
+            <div className="h-8 w-8 rounded-md bg-subtle flex items-center justify-center text-ink font-semibold">
               {userName?.charAt(0) || 'A'}
             </div>
           </div>
           <div className="ml-3">
-            <p className="text-sm font-medium text-white">{userName}</p>
-            <p className="text-xs font-medium text-slate-400">System Admin</p>
+            <p className="text-sm font-medium text-ink">{userName}</p>
+            <p className="text-xs font-medium text-muted-ink">System Admin</p>
           </div>
         </div>
       </div>
