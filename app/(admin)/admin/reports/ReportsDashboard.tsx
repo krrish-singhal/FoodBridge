@@ -248,6 +248,7 @@ export function ReportsDashboard({ initialData }: { initialData: AnalyticsData }
   const deliveredDonationPct = data.totalDonations > 0
     ? Math.round((data.deliveredDonations / data.totalDonations) * 100)
     : 0
+  const regionChartColors = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-4)']
 
   return (
     <div className="space-y-8">
@@ -729,18 +730,15 @@ export function ReportsDashboard({ initialData }: { initialData: AnalyticsData }
                 </div>
               </div>
 
-              {/* Metric 3: Success Ratio */}
-              <div className="p-4 rounded-lg bg-surface   border border-hairline/80 mt-6">
+              <div className="mt-6 border-t border-hairline pt-4">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-brand" />
-                  <span className="text-xs font-bold text-brand uppercase tracking-wide">Fulfillment Efficiency</span>
-                </div>
-                <div className="mt-2 flex items-baseline gap-2">
-                  <span className="text-2xl font-black text-brand">100.0%</span>
-                  <span className="text-xs text-brand font-medium">Claim-to-Delivery Rate</span>
+                  <CheckCircle2 className="w-4 h-4 text-brand" />
+                  <span className="text-xs font-semibold text-brand uppercase tracking-wide">Delivery status</span>
                 </div>
                 <p className="text-xs text-body mt-1 leading-relaxed">
-                  Every surplus batch claimed by partner NGOs completed verified handover without expiry losses.
+                  {data.totalDonations > 0
+                    ? `${data.deliveredDonations} of ${data.totalDonations} donations are marked delivered.`
+                    : 'No donations are recorded yet.'}
                 </p>
               </div>
             </div>
@@ -748,67 +746,58 @@ export function ReportsDashboard({ initialData }: { initialData: AnalyticsData }
         </div>
       </div>
 
-      {/* Row 4: Ranked Regional Rescue Hubs / Geographic Distribution */}
+      {/* Row 4: Ranked partner locations */}
       <div className="bg-surface p-6 sm:p-7 rounded-lg border border-hairline/80 shadow-none">
         <div className="flex items-center justify-between pb-4 border-b border-hairline">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-subtle flex items-center justify-center text-body">
-              <MapPin className="w-4 h-4" />
-            </div>
+            <MapPin className="h-4 w-4 text-body" />
             <div>
               <h3 className="font-bold text-ink text-base">Top Regional Distribution Hubs</h3>
-              <p className="text-xs text-muted-ink">Leading cities across India ranked by verified partner capacity</p>
+              <p className="text-xs text-muted-ink">Locations ranked by registered partner count</p>
             </div>
           </div>
           <span className="text-xs font-semibold px-2.5 py-1 rounded-md bg-subtle text-body border border-hairline">
-            50+ Cities Active
+            Top {data.topCities.length} locations
           </span>
         </div>
 
-        {/* Horizontal Progress Bar Ranking Grid */}
-        <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
-          {data.topCities.map((item, idx) => {
-            const colors = [
-              ' ',
-              ' ',
-              ' ',
-              ' ',
-              ' ',
-              ' ',
-              ' ',
-              ' ',
-              ' ',
-              ' ',
-            ]
-            const barGradient = colors[idx % colors.length]
-            const maxCityCount = data.topCities[0]?.count || 1
+        {/* Horizontal ranking bars */}
+        {data.topCities.length === 0 ? (
+          <p className="mt-6 text-sm text-muted-ink">No partner locations to report yet.</p>
+        ) : (
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
+            {data.topCities.map((item, idx) => {
+              const maxCityCount = data.topCities[0]?.count || 1
 
-            return (
-              <div key={item.city} className="space-y-1.5 p-2 rounded-lg hover:bg-canvas/60 transition-colors">
-                <div className="flex items-center justify-between text-xs">
-                  <div className="flex items-center gap-2">
-                    <span className="w-5 h-5 rounded-md bg-subtle text-body font-bold flex items-center justify-center text-[10px]">
-                      #{idx + 1}
-                    </span>
-                    <span className="font-semibold text-ink">{item.city}</span>
+              return (
+                <div key={item.city} className="space-y-1.5 p-2 rounded-lg hover:bg-canvas/60 transition-colors">
+                  <div className="flex items-center justify-between text-xs">
+                    <div className="flex items-center gap-2">
+                      <span className="w-5 h-5 rounded-md bg-subtle text-body font-bold flex items-center justify-center text-[10px]">
+                        #{idx + 1}
+                      </span>
+                      <span className="font-semibold text-ink">{item.city}</span>
+                    </div>
+                    <div className="flex items-center gap-2 font-mono">
+                      <span className="font-bold text-ink">{item.count}</span>
+                      <span className="text-muted-ink">organizations ({item.percentage.toFixed(1)}%)</span>
+                    </div>
                   </div>
-                  <div className="flex items-center gap-2 font-mono">
-                    <span className="font-bold text-ink">{item.count}</span>
-                    <span className="text-muted-ink">organizations ({item.percentage.toFixed(1)}%)</span>
+
+                  <div className="h-2.5 w-full overflow-hidden rounded-md bg-subtle">
+                    <div
+                      className="h-full rounded-md transition-all duration-700"
+                      style={{
+                        width: `${(item.count / maxCityCount) * 100}%`,
+                        backgroundColor: regionChartColors[idx % regionChartColors.length],
+                      }}
+                    />
                   </div>
                 </div>
-
-                {/* Colorful Horizontal Gradient Bar */}
-                <div className="w-full h-2.5 bg-subtle rounded-full overflow-hidden">
-                  <div
-                    className={`h-full bg-surface ${barGradient} rounded-md transition-all duration-700`}
-                    style={{ width: `${(item.count / maxCityCount) * 100}%` }}
-                  />
-                </div>
-              </div>
-            )
-          })}
-        </div>
+              )
+            })}
+          </div>
+        )}
       </div>
     </div>
   )
