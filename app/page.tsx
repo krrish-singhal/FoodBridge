@@ -105,23 +105,7 @@ export default function LandingPage() {
           </div>
           <p className="text-sm text-muted-ink">© 2026 FoodBridge. All rights reserved.</p>
         </div>
-      </div>
-
-    </div>
-
-    {/* Bottom Bar */}
-    <div className="mt-14 border-t border-gray-800 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <p className="text-sm text-gray-500 text-center">
-        © {new Date().getFullYear()} FoodBridge. All rights reserved.
-      </p>
-
-      <p className="text-sm text-gray-500">
-        Built with <Heart className="inline h-4 w-4 text-green-500 fill-current" /> for a better tomorrow.
-      </p>
-    </div>
-  </div>
-</footer>
-
+      </footer>
     </div>
   )
 }
