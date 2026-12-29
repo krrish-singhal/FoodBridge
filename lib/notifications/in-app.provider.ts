@@ -9,7 +9,7 @@ export async function sendInAppNotification(payload: BaseNotificationPayload): P
     user_id: payload.userId,
     type: payload.type,
     title: payload.title,
-    message: payload.message,
+    body: payload.message,
     is_read: false,
   });
 

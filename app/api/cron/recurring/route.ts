@@ -2,17 +2,20 @@ import { NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 
 export async function GET(request: Request) {
-  // Simple auth check for cron (e.g. check a secret header)
+  const cronSecret = process.env.CRON_SECRET
   const authHeader = request.headers.get('authorization')
-  if (authHeader !== `Bearer ${process.env.CRON_SECRET || 'secret'}`) {
+  if (!cronSecret || authHeader !== `Bearer ${cronSecret}`) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY
+  if (!supabaseUrl || !serviceRoleKey) {
+    return NextResponse.json({ error: 'Server configuration error' }, { status: 500 })
+  }
+
   // Use service role key to bypass RLS for cron jobs
-  const supabase = createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!
-  )
+  const supabase = createClient(supabaseUrl, serviceRoleKey)
 
   // Fetch all active recurring donations
   const { data: recurringDonations, error: fetchError } = await supabase
@@ -35,7 +38,7 @@ export async function GET(request: Request) {
     const now = new Date()
     const consumeBefore = new Date(now.getTime() + 24 * 60 * 60 * 1000) // Default 24 hours expiry
     
-    const { data: newDonation, error: insertError } = await supabase
+    const { data: newDonation } = await supabase
       .from('donations')
       .insert({
         provider_id: recurring.provider_id,

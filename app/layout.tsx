@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { DM_Sans, Newsreader } from "next/font/google";
 import "./globals.css";
 import { Toaster } from 'sonner';
 
-const inter = Inter({
-  variable: "--font-sans",
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
+  subsets: ["latin"],
+});
+
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
   subsets: ["latin"],
 });
 
@@ -17,7 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${inter.variable} h-full antialiased`}
+      className={`${dmSans.variable} ${newsreader.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         {children}
@@ -25,16 +30,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           position="top-right" 
           toastOptions={{
             style: {
-              background: 'white',
-              border: '1px solid #e2e8f0',
-              color: '#1e293b',
+              background: 'var(--surface)',
+              border: '1px solid var(--hairline)',
+              color: 'var(--ink)',
             },
             classNames: {
-              toast: 'rounded-xl shadow-lg font-sans',
-              success: 'bg-green-50 border-green-200 text-green-800',
-              error: 'bg-red-50 border-red-200 text-red-800',
-              warning: 'bg-yellow-50 border-yellow-200 text-yellow-800',
-              info: 'bg-blue-50 border-blue-200 text-blue-800',
+              toast: 'rounded-md shadow-none font-sans',
+              success: 'bg-sage border-hairline text-brand',
+              error: 'bg-danger-surface border-hairline text-danger',
+              warning: 'bg-warning-surface border-hairline text-ochre-text',
+              info: 'bg-subtle border-hairline text-body',
             }
           }}
         />

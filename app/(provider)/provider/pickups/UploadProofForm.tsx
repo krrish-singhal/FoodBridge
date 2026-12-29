@@ -1,50 +1,43 @@
 'use client'
 
 import { useState } from 'react'
-import { createClient } from '@/lib/supabase/client'
 import { Loader2, Upload, FileImage } from 'lucide-react'
 import { useRouter } from 'next/navigation'
-import { uploadProofRecord } from '@/app/actions/pickups'
+import { uploadPickupProof } from '@/app/actions/pickups'
+import { toast } from 'sonner'
 
 export function UploadProofForm({ pickupId }: { pickupId: string }) {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [uploaded, setUploaded] = useState(false)
-  const supabase = createClient()
   const router = useRouter()
 
   async function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0]
     if (!file) return
-    
+
     setLoading(true)
     setError(null)
-    
-    try {
-      const fileExt = file.name.split('.').pop()
-      const fileName = `${pickupId}_${Math.random()}.${fileExt}`
-      const filePath = `pickup_proofs/${fileName}`
 
-      // NOTE: Assuming there's a 'donations' or 'proofs' bucket configured in Supabase.
-      // If it doesn't exist, this will fail in the browser until configured.
-      // Using public placeholder for demonstration of architecture.
-      
-      const { data: uploadData, error: uploadError } = await supabase.storage
-        .from('images') // Usually 'donations' or a generic images bucket
-        .upload(filePath, file)
-        
-      if (uploadError) {
-        throw uploadError
+    try {
+      const formData = new FormData()
+      formData.append('pickupId', pickupId)
+      formData.append('file', file)
+
+      const res = await uploadPickupProof(formData)
+      if (res?.error) {
+        setError(res.error)
+        toast.error(res.error)
+        return
       }
-      
-      const { data: { publicUrl } } = supabase.storage.from('images').getPublicUrl(filePath)
-      
-      await uploadProofRecord(pickupId, publicUrl)
-      
+
       setUploaded(true)
+      toast.success('Pickup proof uploaded successfully!')
       router.refresh()
     } catch (err: any) {
-      setError(err.message || 'Failed to upload proof')
+      const msg = err?.message || 'Failed to upload proof'
+      setError(msg)
+      toast.error(msg)
     } finally {
       setLoading(false)
     }

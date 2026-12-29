@@ -1,7 +1,7 @@
 import { createAdminClient } from '@/lib/supabase/admin'
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
-import { Truck, Clock, MapPin, CheckCircle2 } from 'lucide-react'
+import { Truck, Clock } from 'lucide-react'
 import { format } from 'date-fns'
 import { ProviderPickupActions } from './ProviderPickupActions'
 import { AutoSubmitSelect } from '@/components/AutoSubmitSelect'
@@ -66,9 +66,22 @@ export default async function ProviderPickupsPage(
   const from = (page - 1) * pageSize
   const to = from + pageSize - 1
 
-  const { data: pickups, error, count } = await dbQuery.range(from, to)
+  const { data: pickups, count } = await dbQuery.range(from, to)
   const totalItems = count || 0
   const pageCount = Math.ceil(totalItems / pageSize)
+
+  const matchIds = (pickups || []).map((p: any) => p.match?.id).filter(Boolean)
+  const ratingByMatchId: Record<string, number> = {}
+  if (matchIds.length > 0) {
+    const { data: existingRatings } = await adminClient
+      .from('ratings')
+      .select('match_id, score')
+      .eq('reviewer_org_id', memberData.organization_id)
+      .in('match_id', matchIds)
+    for (const r of existingRatings || []) {
+      if (r.match_id) ratingByMatchId[r.match_id] = r.score
+    }
+  }
 
   return (
     <div className="max-w-7xl mx-auto space-y-8">
@@ -157,6 +170,7 @@ export default async function ProviderPickupsPage(
                       ngoName={ngo?.name || 'Partner NGO'}
                       pickupStatus={pickup.status}
                       hasProof={hasProof}
+                      existingRating={ratingByMatchId[pickup.match?.id] ?? null}
                     />
                   </div>
                 </li>

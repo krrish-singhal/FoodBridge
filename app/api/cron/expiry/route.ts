@@ -2,23 +2,26 @@ import { NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 
 export async function GET(request: Request) {
-  // Simple auth check for cron (e.g. check a secret header)
+  const cronSecret = process.env.CRON_SECRET
   const authHeader = request.headers.get('authorization')
-  if (authHeader !== `Bearer ${process.env.CRON_SECRET || 'secret'}`) {
+  if (!cronSecret || authHeader !== `Bearer ${cronSecret}`) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY
+  if (!supabaseUrl || !serviceRoleKey) {
+    return NextResponse.json({ error: 'Server configuration error' }, { status: 500 })
+  }
+
   // Use service role key to bypass RLS for cron jobs
-  const supabase = createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!
-  )
+  const supabase = createClient(supabaseUrl, serviceRoleKey)
 
   const now = new Date()
   const twoHoursFromNow = new Date(now.getTime() + 2 * 60 * 60 * 1000)
 
   // 1. Mark donations as EXPIRED if consume_before is past
-  const { data: expiredDonations, error: expError } = await supabase
+  const { data: expiredDonations } = await supabase
     .from('donations')
     .select('id, provider_id')
     .lt('consume_before', now.toISOString())
@@ -42,7 +45,7 @@ export async function GET(request: Request) {
   }
 
   // 2. Alert for expiring soon (within 2 hours)
-  const { data: expiringSoon, error: soonError } = await supabase
+  const { data: expiringSoon } = await supabase
     .from('donations')
     .select('id, provider_id, food_name')
     .lt('consume_before', twoHoursFromNow.toISOString())

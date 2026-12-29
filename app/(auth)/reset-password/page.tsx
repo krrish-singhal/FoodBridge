@@ -37,32 +37,32 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <div className="flex min-h-screen bg-gray-50 flex-col justify-center items-center p-4">
-      <div className="w-full max-w-md bg-white rounded-2xl shadow-xl border border-gray-100 p-8 space-y-6">
+    <div className="flex min-h-screen bg-canvas flex-col justify-center items-center p-4">
+      <div className="w-full max-w-md bg-surface rounded-lg shadow-none border border-hairline p-8 space-y-6">
         <div className="text-center">
           <Link href="/" className="inline-flex items-center space-x-2 mb-4">
-            <Heart className="h-7 w-7 text-emerald-600 fill-current" />
-            <span className="text-2xl font-black text-gray-900 tracking-tight">FoodBridge</span>
+            <Heart className="h-7 w-7 text-brand fill-current" />
+            <span className="text-2xl font-black text-ink tracking-tight">FoodBridge</span>
           </Link>
-          <h2 className="text-2xl font-bold text-gray-900">Set New Password</h2>
-          <p className="mt-1.5 text-xs text-gray-500">
+          <h2 className="text-2xl font-bold text-ink">Set New Password</h2>
+          <p className="mt-1.5 text-xs text-muted-ink">
             Please choose a strong password with at least 8 characters.
           </p>
         </div>
 
         {success ? (
-          <div className="text-center space-y-4 bg-emerald-50 border border-emerald-200 rounded-xl p-5">
-            <div className="w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 mx-auto">
+          <div className="text-center space-y-4 bg-sage border border-hairline rounded-lg p-5">
+            <div className="w-12 h-12 rounded-md bg-sage flex items-center justify-center text-brand mx-auto">
               <CheckCircle2 className="w-7 h-7" />
             </div>
-            <h3 className="text-sm font-bold text-emerald-900">Password Updated!</h3>
-            <p className="text-xs text-emerald-800">
+            <h3 className="text-sm font-bold text-brand">Password Updated!</h3>
+            <p className="text-xs text-brand">
               Your password has been securely updated. Redirecting to login...
             </p>
             <div className="pt-2">
               <Link
                 href="/login"
-                className="inline-flex items-center text-xs font-semibold text-emerald-700 hover:text-emerald-900"
+                className="inline-flex items-center text-xs font-semibold text-brand hover:text-brand"
               >
                 Go to Login Now
               </Link>
@@ -71,7 +71,7 @@ export default function ResetPasswordPage() {
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider">
+              <label className="block text-xs font-semibold text-body uppercase tracking-wider">
                 New Password
               </label>
               <div className="relative mt-1">
@@ -80,12 +80,12 @@ export default function ResetPasswordPage() {
                   type={showPassword ? 'text' : 'password'}
                   required
                   placeholder="••••••••"
-                  className="block w-full rounded-lg border border-gray-200 px-3 py-2 text-sm pr-10 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500"
+                  className="block w-full rounded-lg border border-hairline px-3 py-2 text-sm pr-10 focus:border-brand focus:ring-1 focus:ring-brand"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600"
+                  className="absolute inset-y-0 right-0 flex items-center pr-3 text-muted-ink hover:text-body"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -93,7 +93,7 @@ export default function ResetPasswordPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider">
+              <label className="block text-xs font-semibold text-body uppercase tracking-wider">
                 Confirm New Password
               </label>
               <div className="relative mt-1">
@@ -102,7 +102,7 @@ export default function ResetPasswordPage() {
                   type={showPassword ? 'text' : 'password'}
                   required
                   placeholder="••••••••"
-                  className="block w-full rounded-lg border border-gray-200 px-3 py-2 text-sm pr-10 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500"
+                  className="block w-full rounded-lg border border-hairline px-3 py-2 text-sm pr-10 focus:border-brand focus:ring-1 focus:ring-brand"
                 />
               </div>
             </div>
@@ -110,7 +110,7 @@ export default function ResetPasswordPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full flex justify-center items-center rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-emerald-700 disabled:opacity-50 transition-colors"
+              className="w-full flex justify-center items-center rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white shadow-none hover:bg-brand-hover disabled:opacity-50 transition-colors"
             >
               {loading && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
               Save New Password

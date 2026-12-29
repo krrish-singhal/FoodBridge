@@ -2,6 +2,7 @@
 
 # dependencies
 /node_modules
+node_modules/
 /.pnp
 .pnp.*
 .yarn/*
@@ -30,9 +31,21 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files
+# env files & credentials
+.env
 .env*
 !.env.example
+*credentials*
+*.cred*
+*.secret*
+*.key
+*.pfx
+service-account*.json
+*firebase-adminsdk*.json
+
+# docs & reports
+/docs/
+docs/
 
 # vercel
 .vercel

@@ -62,34 +62,34 @@ export function AdminProfileMenu({ user }: AdminProfileMenuProps) {
         onClick={() => setIsOpen(!isOpen)}
         aria-expanded={isOpen}
         aria-haspopup="true"
-        className="flex items-center gap-3 p-1.5 pr-3 rounded-full md:rounded-xl border border-gray-200 bg-white hover:bg-gray-50/80 shadow-xs transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+        className="flex items-center gap-3 rounded-md border border-control bg-surface p-1.5 pr-3 transition-colors hover:bg-canvas focus-visible:ring-2 focus-visible:ring-brand/20 md:rounded-md"
       >
         <div className="relative">
-          <div className="w-8 h-8 rounded-full bg-linear-to-tr from-emerald-600 to-teal-500 text-white font-bold flex items-center justify-center text-xs shadow-xs">
+          <div className="flex h-8 w-8 items-center justify-center rounded-md bg-brand text-xs font-semibold text-white">
             {initial}
           </div>
-          <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-500 border-2 border-white rounded-full" />
+          <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-brand border-2 border-surface rounded-full" />
         </div>
 
         <div className="hidden md:flex flex-col text-left">
-          <span className="text-xs font-bold text-gray-900 leading-tight">
+          <span className="text-xs font-bold text-ink leading-tight">
             {displayName}
           </span>
-          <span className="text-[10px] font-medium text-emerald-700 leading-tight flex items-center gap-1">
+          <span className="text-xs font-medium text-brand leading-tight flex items-center gap-1">
             <ShieldCheck className="w-2.5 h-2.5" /> Admin Profile
           </span>
         </div>
 
         <ChevronDown 
-          className={`w-3.5 h-3.5 text-gray-400 transition-transform duration-200 ${
-            isOpen ? 'rotate-180 text-gray-700' : ''
+          className={`w-3.5 h-3.5 text-muted-ink transition-transform duration-200 ${
+            isOpen ? 'rotate-180 text-body' : ''
           }`} 
         />
       </button>
 
       {/* Dropdown Menu Panel */}
       <div 
-        className={`absolute right-0 mt-2 w-72 origin-top-right rounded-2xl bg-white p-2 shadow-xl border border-gray-100 ring-1 ring-black/5 focus:outline-none z-50 transition-all duration-150 ${
+        className={`absolute right-0 z-50 mt-2 w-72 origin-top-right rounded-lg border border-hairline bg-surface p-2 shadow-none ring-1 ring-hairline transition-all duration-150 ${
           isOpen 
             ? 'opacity-100 scale-100 pointer-events-auto visible' 
             : 'opacity-0 scale-95 pointer-events-none invisible'
@@ -99,26 +99,26 @@ export function AdminProfileMenu({ user }: AdminProfileMenuProps) {
         aria-hidden={!isOpen}
       >
         {/* Admin Header Details */}
-        <div className="px-3.5 py-3 border-b border-gray-100 bg-linear-to-b from-gray-50/80 to-transparent rounded-xl">
+        <div className="border-b border-hairline px-3.5 py-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-linear-to-tr from-emerald-600 to-teal-500 text-white font-bold flex items-center justify-center text-sm shadow-xs">
+            <div className="flex h-10 w-10 items-center justify-center rounded-md bg-brand text-sm font-semibold text-white">
               {initial}
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-bold text-gray-900 truncate">
+              <p className="text-sm font-bold text-ink truncate">
                 {displayName}
               </p>
-              <p className="text-xs text-gray-500 truncate">
+              <p className="text-xs text-muted-ink truncate">
                 {displayEmail}
               </p>
             </div>
           </div>
 
           <div className="mt-2.5 flex items-center justify-between">
-            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
+            <span className="inline-flex items-center rounded-md border border-hairline bg-sage px-2 py-0.5 text-xs font-medium text-brand">
               <ShieldCheck className="w-3 h-3 mr-1" /> SYSTEM ADMINISTRATOR
             </span>
-            <span className="text-[10px] font-medium text-gray-400">
+            <span className="text-xs font-medium text-muted-ink">
               Full Access
             </span>
           </div>
@@ -129,56 +129,53 @@ export function AdminProfileMenu({ user }: AdminProfileMenuProps) {
           <Link
             href="/admin/dashboard"
             onClick={() => setIsOpen(false)}
-            className="flex items-center px-3 py-2 text-xs font-semibold text-gray-700 hover:text-gray-900 hover:bg-gray-50 rounded-lg transition-colors"
+            className="flex items-center px-3 py-2 text-xs font-semibold text-body hover:text-ink hover:bg-canvas rounded-lg transition-colors"
           >
-            <LayoutDashboard className="w-3.5 h-3.5 mr-2.5 text-gray-400" />
+            <LayoutDashboard className="w-3.5 h-3.5 mr-2.5 text-muted-ink" />
             Platform Dashboard
           </Link>
 
           <Link
             href="/admin/verifications"
             onClick={() => setIsOpen(false)}
-            className="flex items-center px-3 py-2 text-xs font-semibold text-gray-700 hover:text-gray-900 hover:bg-gray-50 rounded-lg transition-colors"
+            className="flex items-center px-3 py-2 text-xs font-semibold text-body hover:text-ink hover:bg-canvas rounded-lg transition-colors"
           >
-            <CheckCircle2 className="w-3.5 h-3.5 mr-2.5 text-gray-400" />
+            <CheckCircle2 className="w-3.5 h-3.5 mr-2.5 text-muted-ink" />
             Pending Verifications
           </Link>
 
           <Link
             href="/admin/reports"
             onClick={() => setIsOpen(false)}
-            className="flex items-center px-3 py-2 text-xs font-semibold text-gray-700 hover:text-gray-900 hover:bg-gray-50 rounded-lg transition-colors"
+            className="flex items-center px-3 py-2 text-xs font-semibold text-body hover:text-ink hover:bg-canvas rounded-lg transition-colors"
           >
-            <BarChart3 className="w-3.5 h-3.5 mr-2.5 text-gray-400" />
+            <BarChart3 className="w-3.5 h-3.5 mr-2.5 text-muted-ink" />
             Reports & Analytics
           </Link>
 
           <Link
             href="/admin/activity"
             onClick={() => setIsOpen(false)}
-            className="flex items-center px-3 py-2 text-xs font-semibold text-gray-700 hover:text-gray-900 hover:bg-gray-50 rounded-lg transition-colors"
+            className="flex items-center px-3 py-2 text-xs font-semibold text-body hover:text-ink hover:bg-canvas rounded-lg transition-colors"
           >
-            <Activity className="w-3.5 h-3.5 mr-2.5 text-gray-400" />
+            <Activity className="w-3.5 h-3.5 mr-2.5 text-muted-ink" />
             System Activity Logs
           </Link>
         </div>
 
         {/* Divider */}
-        <div className="border-t border-gray-100 my-1" />
+        <div className="border-t border-hairline my-1" />
 
         {/* Sign Out Action Button inside Profile Menu */}
         <div className="p-1">
           <form action={logout}>
             <button
               type="submit"
-              className="w-full flex items-center justify-between px-3 py-2 text-xs font-semibold text-rose-600 hover:text-rose-700 hover:bg-rose-50/80 rounded-lg transition-colors cursor-pointer group"
+              className="group flex w-full cursor-pointer items-center justify-between rounded-md px-3 py-2 text-sm font-medium text-danger transition-colors hover:bg-danger-surface/80"
             >
               <span className="flex items-center">
-                <LogOut className="w-3.5 h-3.5 mr-2.5 text-rose-500 group-hover:translate-x-0.5 transition-transform" />
-                Sign Out / Switch Account
-              </span>
-              <span className="text-[10px] text-gray-400 font-normal">
-                Exit
+                <LogOut className="mr-2.5 h-4 w-4" />
+                Sign out
               </span>
             </button>
           </form>
