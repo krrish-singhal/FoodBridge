@@ -43,10 +43,6 @@ yarn-error.log*
 service-account*.json
 *firebase-adminsdk*.json
 
-# docs & reports
-/docs/
-docs/
-
 # vercel
 .vercel
 
